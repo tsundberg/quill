@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pre-push hook: lint the commits about to be pushed for AI attribution.
+# Install once per clone: git config core.hooksPath scripts/hooks
+set -euo pipefail
+"$(git rev-parse --show-toplevel)/scripts/lint-commits.sh"
