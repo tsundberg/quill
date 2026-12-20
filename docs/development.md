@@ -52,15 +52,27 @@ Go concepts you will meet immediately: `go.mod` declares the module and its
 dependencies (no separate dependency manager); `go test` runs all `_test.go`
 files; `go build` produces one static binary with no runtime to install.
 
+5. **Set up Git hooks** (once per clone):
+
+   ```sh
+   git config core.hooksPath scripts/hooks
+   ```
+
+   This installs the pre-push hook that lints commit messages for AI
+   attribution before every push. CI runs the same lint as a backstop.
+
 ## Workflow
 
 - Test-first: oaths first (red), implementation (green), then review.
   Supervisor / worker / lawyer agent roles; agent rules will be included from
   tsundberg/tage at a pinned commit once quill can include files itself.
-- Right now the build is **red on purpose**: no step definitions bind the
-  oath examples yet (see `oaths.steps.go`), and the guard test
-  `TestOathExamplesAreBound` fails until they do. That is the intended
-  spec-first state.
+- Right now no step definitions bind the oath examples yet (see
+  `oaths.steps.go`), so the oath suite runs zero examples and stays green.
+  The guard test `TestOathExamplesAreBound` is restored when binding starts
+  (see `rules/tdd.md`).
+- `scripts/smoke-oaths.sh` proves the suite can fail: it injects a plausible
+  defect and, once oath examples are bound, a drifted `varar.lock` into a
+  temporary copy and expects red. CI runs it on every push.
 - `varar.lock` is Varar's drift baseline — commit it. `VARAR_UPDATE=1 go test`
   accepts drift.
 - The oaths fetch their pinned fixtures from GitHub on first run, then run
