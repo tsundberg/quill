@@ -1,0 +1,22 @@
+# Build output
+/quill
+/quill.exe
+/bin/
+/dist/
+*.test
+*.out
+*.prof
+
+# Go workspace files (local only)
+go.work
+go.work.sum
+
+# Editor and OS residues
+.DS_Store
+.idea/
+*.iml
+*.swp
+*~
+
+# quill runtime cache
+.quill/
