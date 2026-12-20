@@ -64,6 +64,8 @@ is still red.
 - Before changing production code, verify a passing safety net exists. If
   not, write characterization tests first, with approval.
 - Delete in safe order: migrate callers, build and test, then remove.
+- When adding a behavior, add the test that pins it, not just the code.
+  Anything no test pins drifts.
 
 ## Varar specifics
 

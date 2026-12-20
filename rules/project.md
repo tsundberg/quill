@@ -37,3 +37,9 @@ commit message.
   under `rules/tdd.md`.
 - Dependencies stay pinned in `go.mod`. Upgrades are deliberate chores the
   user runs (see `docs/development.md`). Never upgrade on your own.
+
+## Rule causes
+
+When adding a rule to `rules/`, record the incident that caused it in one
+line. Do not retrofit causes onto older rules unless the user asks. A rule
+whose cause is forgotten is a candidate for deletion: ask the user first.
