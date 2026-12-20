@@ -1,0 +1,7 @@
+{
+  "docs": {
+    "include": ["varar/**/*.md"],
+    "exclude": []
+  },
+  "steps": ["*.steps.go"]
+}
