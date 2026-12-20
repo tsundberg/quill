@@ -1,5 +1,7 @@
 # Quill
 
+[![CI](https://github.com/tsundberg/quill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tsundberg/quill/actions/workflows/ci.yml)
+
 Turns Markdown posts into HTML, embedding source files from GitHub at a specific commit.
 
 ## Documentation
