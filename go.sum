@@ -1,0 +1,10 @@
+github.com/cucumber/cucumber-expressions/go/v20 v20.2.0 h1:Wcd1yzE51NCDsBDFiH+S7rMGaNNC0h56nlwocUpJdEI=
+github.com/cucumber/cucumber-expressions/go/v20 v20.2.0/go.mod h1:a7QvEQ6iQcijmpP3VpSov1fkTcQNXhrlRX29xw8GFUc=
+github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+github.com/varar-dev/varar/go v0.10.1 h1:sK/fXpwtZzMKCoIuwhNSfhg3yclVNwthds6eW8Q3dbQ=
+github.com/varar-dev/varar/go v0.10.1/go.mod h1:Ve0MDuo9FvYN2Ak1De12m9C2mONfG0j6oBrSQlnS1v4=
+go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
