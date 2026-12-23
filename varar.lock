@@ -10,6 +10,8 @@ varar/using.md	Write a post in a file called "hello.md":
 varar/using.md	Running `quill hello.md` creates a file called "hello.html" with this content:
 varar/using.md	Write a post in a file called "include.md":
 varar/using.md	Running `quill include.md` creates a file called "include.html" with this content:
+varar/using.md	Write a post in a file called "markdown.md":
+varar/using.md	Running `quill markdown.md` creates a file called "markdown.html" with this content:
 varar/using.md	Write a post in a file called "broken.md":
 varar/using.md	Running `quill broken.md` creates no HTML file, exits `1` and prints this on stderr:
 varar/using.md	Write a post in a file called "short.md":

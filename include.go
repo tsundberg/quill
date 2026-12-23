@@ -61,8 +61,18 @@ func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s)*\n\n```\n%s```", path, repo, commit, path, content)
+	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s)*\n\n%s", path, repo, commit, path, codeBlock(content))
 	return markdown, len(include[0]), nil
+}
+
+// codeBlock returns content as a Markdown code block. The fences have more
+// backticks than any run of them in content, so content never ends the block.
+func codeBlock(content []byte) string {
+	fence := "```"
+	for bytes.Contains(content, []byte(fence)) {
+		fence += "`"
+	}
+	return fence + "\n" + string(content) + fence
 }
 
 // fetchFile returns the content of the file at path in a repository on GitHub,

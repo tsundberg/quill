@@ -44,6 +44,39 @@ Running `quill include.md` creates a file called "include.html" with this conten
 </code></pre>
 ```
 
+## Including Markdown
+
+A Markdown file is shown as it is written, also when it contains code blocks of
+its own.
+
+Write a post in a file called "markdown.md":
+
+````markdown
+This is how I greet people:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.md
+```
+````
+
+Running `quill markdown.md` creates a file called "markdown.html" with this content:
+
+````html
+<p>This is how I greet people:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/greeting.md">testdata/includes/greeting.md</a></em></p>
+<pre><code># Greeting people
+
+Say hello to *everyone* you meet.
+
+```java
+Greeter.greetAll(names);
+```
+
+## Saying goodbye
+
+Wave.
+</code></pre>
+````
+
 ## An include that is not found
 
 A broken include stops quill, so you never publish a post without its code. The
