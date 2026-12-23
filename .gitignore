@@ -20,3 +20,6 @@ go.work.sum
 
 # quill runtime cache
 .quill/
+
+# Varar run results
+.varar/
