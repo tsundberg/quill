@@ -68,11 +68,9 @@ files; `go build` produces one static binary with no runtime to install.
   tsundberg/tage at a pinned commit once quill can include files itself.
 - Not every oath is bound yet. `varar.lock` lists the examples that run; their
   steps are in `oaths.steps.go`.
-  The guard test `TestOathExamplesAreBound` is restored when binding starts
-  (see `rules/tdd.md`).
 - `scripts/smoke-oaths.sh` proves the suite can fail: it injects a plausible
-  defect and, once oath examples are bound, a reworded oath sentence into a
-  temporary copy and expects red. CI runs it on every push.
+  defect and a reworded oath sentence into a temporary copy and expects red.
+  It also fails when no oath examples run. CI runs it on every push.
 - `varar.lock` is Varar's drift baseline — commit it. `VARAR_UPDATE=1 go test`
   accepts drift.
 - The oaths fetch their pinned fixtures from GitHub on first run, then run

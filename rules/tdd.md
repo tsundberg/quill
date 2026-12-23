@@ -78,9 +78,9 @@ is still red.
 - Oath fixtures are pinned GitHub files. Unit tests fake the thinnest class
   that talks to an outside system (for example the GitHub fetcher); that
   fake may stay for good, since there is nothing of ours behind it.
-- When oath step binding starts, restore the guard test
-  `TestOathExamplesAreBound` so the build stays red while zero oath examples
-  are bound. Mark it as a guard in the test list and name the plausible
-  defect that proves it. Strike a guard whose only possible break is
-  vandalism.
+- `scripts/smoke-oaths.sh` guards against zero running oath examples.
+  `varar.lock` catches lost step bindings, but `go test` stays green when
+  `varar.config.json` matches no oaths.
+- Mark a guard test as a guard in the test list and name the plausible defect
+  that proves it. Strike a guard whose only possible break is vandalism.
 - Drive the CLI like a user in oaths: run it, read stdout and the exit code.
