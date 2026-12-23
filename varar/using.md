@@ -84,6 +84,35 @@ Running `quill markup.md` creates a file called "markup.html" with this content:
 </html>
 ```
 
+## Special characters in the title
+
+Characters that have a meaning in HTML are escaped, so they show up as you
+wrote them.
+
+Write a post in a file called "special.md":
+
+```markdown
+# Tips & tricks for `<title>`
+
+It has special characters in the heading.
+```
+
+Running `quill special.md` creates a file called "special.html" with this content:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Tips &amp; tricks for &lt;title&gt;</title>
+  </head>
+  <body>
+<h1>Tips &amp; tricks for <code>&lt;title&gt;</code></h1>
+<p>It has special characters in the heading.</p>
+  </body>
+</html>
+```
+
 ## Posts without a title
 
 A post does not need a level 1 heading. Without one, the HTML file has no
