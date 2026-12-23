@@ -165,6 +165,25 @@ Running `quill malformed.md` creates no HTML file, exits `1` and prints this on 
 quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
 ```
 
+## An include with too many lines
+
+Quill stops if the file is shorter than the lines you ask for.
+
+Say you have a post called "outside.md":
+
+````markdown
+This file has 28 lines:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#25-99
+```
+````
+
+Running `quill outside.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: outside.md:3: line range outside file: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#25-99
+```
+
 ## Showing an include
 
 To show how an include is written, put it in a code block with more backticks.
