@@ -97,7 +97,7 @@ These broken includes fail with exactly these errors:
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java :: anchor="package examples"` | `no enclosing block` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java :: anchor="public static String toRoman" stop="noSuchStop"` | `stop not found` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java#25-34 :: anchor="public static String toRoman"` | `malformed directive` |
-| `@github:varar-dev/varar-examples@9f7f22e:java-junit-maven/src/main/java/examples/RomanNumerals.java#1-2` | `malformed directive` |
+| `@github:varar-dev/varar-examples@9f7f22e:java-junit-maven/src/main/java/examples/RomanNumerals.java#1-2` | `the commit needs all 40 characters` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7` | `malformed directive` |
 
 Every failure exits non-zero, writes no HTML, renders no empty code block, and

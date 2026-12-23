@@ -12,9 +12,12 @@ import (
 
 // includePattern matches an include: an empty code block that names a file on
 // GitHub as @github:owner/repo@commit:path.
-var includePattern = regexp.MustCompile("(?m)^```(@github:([^/\\s]+/[^@\\s]+)@([0-9a-f]{40}):(\\S+))\n```$")
+var includePattern = regexp.MustCompile("(?m)^```(@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):(\\S+))\n```$")
 
-var errNotFound = errors.New("not found on GitHub")
+var (
+	errShortCommit = errors.New("the commit needs all 40 characters")
+	errNotFound    = errors.New("not found on GitHub")
+)
 
 // gitHub is the client that fetches files. The timeout keeps a slow network
 // from hanging quill.
@@ -29,7 +32,7 @@ func resolveIncludes(name string, post []byte) ([]byte, error) {
 	for _, match := range includePattern.FindAllSubmatchIndex(post, -1) {
 		include, repo := post[match[2]:match[3]], post[match[4]:match[5]]
 		commit, path := post[match[6]:match[7]], post[match[8]:match[9]]
-		content, err := fetch(fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s", repo, commit, path))
+		content, err := fetchFile(repo, commit, path)
 		if err != nil {
 			line := bytes.Count(post[:match[0]], []byte("\n")) + 1
 			return nil, fmt.Errorf("%s:%d: %w: %s", name, line, err, include)
@@ -41,6 +44,15 @@ func resolveIncludes(name string, post []byte) ([]byte, error) {
 	}
 	resolved.Write(post[end:])
 	return resolved.Bytes(), nil
+}
+
+// fetchFile returns the content of the file at path in a repository on GitHub,
+// as it was at commit.
+func fetchFile(repo, commit, path []byte) ([]byte, error) {
+	if len(commit) != 40 {
+		return nil, errShortCommit
+	}
+	return fetch(fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s", repo, commit, path))
 }
 
 // fetch returns the content at url. Any answer but 200 OK is an error, so an
