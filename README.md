@@ -7,6 +7,7 @@ Turns Markdown posts into HTML, embedding source files from GitHub at a specific
 ## Documentation
 
 - [Using](varar/using.md) — How to work with Quill
+- [Broken includes](varar/broken-includes.md) — what quill says when an include is broken
 - [Caching](varar/caching.md) — the on-disk cache, not built yet
 - [Command line](varar/cli.md) — the command-line contract
 

@@ -1,0 +1,101 @@
+# Broken includes
+
+A broken include stops quill, so you don't publish a post without its code. The
+error names the post, the line and the include.
+
+## An include that is not found
+
+Check the repository, the commit and the path. GitHub gives the same answer
+whichever of them is wrong.
+
+Say you have a post called "broken.md":
+
+````markdown
+This file does not exist:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/missing
+```
+````
+
+Running `quill broken.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: broken.md:3: not found on GitHub: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/missing
+```
+
+## An include with a short commit
+
+GitHub often shows a commit SHA as seven characters. An include needs all 40.
+
+Say you have a post called "short.md":
+
+````markdown
+This commit is too short:
+
+```@github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+````
+
+Running `quill short.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: short.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+
+## An include that is malformed
+
+An include is written as `@github:owner/repo@commit:path`. Quill stops if a part
+is missing.
+
+Say you have a post called "malformed.md":
+
+````markdown
+The path is missing:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
+```
+````
+
+Running `quill malformed.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
+```
+
+## An include with too many lines
+
+Quill stops if the file is shorter than the lines you ask for.
+
+Say you have a post called "outside.md":
+
+````markdown
+This file has 28 lines:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#25-99
+```
+````
+
+Running `quill outside.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: outside.md:3: line range outside file: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#25-99
+```
+
+## An include with lines in the wrong order
+
+Write the first line before the last. Lines are counted from 1.
+
+Say you have a post called "order.md":
+
+````markdown
+These lines are in the wrong order:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#6-3
+```
+````
+
+Running `quill order.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: order.md:3: invalid line range: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#6-3
+```
