@@ -14,7 +14,7 @@ import (
 // directory, runs quill on it through Run, and compares the file quill creates
 // with the HTML in the oath.
 func registerUsing(s *varar.Steps[Ctx]) {
-	s.Stimulus("Write a post in a file called {string}:",
+	s.Stimulus("Say you have a post called {string}:",
 		func(ctx Ctx, name, post string) (Ctx, error) {
 			dir, err := os.MkdirTemp("", "quill-oath-")
 			if err != nil {
@@ -24,7 +24,7 @@ func registerUsing(s *varar.Steps[Ctx]) {
 			return ctx, os.WriteFile(filepath.Join(dir, name), []byte(post), 0o644)
 		})
 
-	s.Sensor("Running `quill {word}` creates a file called {string} with this content:",
+	s.Sensor("`quill {word}` turns it into {string}:",
 		func(ctx Ctx, post, page, _ string) (string, string, string, error) {
 			defer os.RemoveAll(ctx.Dir)
 			Run([]string{filepath.Join(ctx.Dir, post)}, io.Discard, io.Discard)

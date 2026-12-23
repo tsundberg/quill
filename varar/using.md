@@ -4,7 +4,7 @@ Quill reads a Markdown file and turns it into HTML. The HTML is only the
 content of the post, ready to be placed in a page by a blog platform. Quill
 does not add `<html>`, `<head>` or `<title>`.
 
-Write a post in a file called "hello.md":
+Say you have a post called "hello.md":
 
 ```markdown
 # Hello
@@ -12,7 +12,7 @@ Write a post in a file called "hello.md":
 This is my first post.
 ```
 
-Running `quill hello.md` creates a file called "hello.html" with this content:
+`quill hello.md` turns it into "hello.html":
 
 ```html
 <h1>Hello</h1>
@@ -26,7 +26,7 @@ file and shows it as code, with the file name above it as a link to GitHub. The
 full commit SHA pins the version, so the post stays the same when the file
 changes.
 
-Write a post in a file called "include.md":
+Say you have a post called "include.md":
 
 ````markdown
 This is what I must not forget:
@@ -35,7 +35,7 @@ This is what I must not forget:
 ```
 ````
 
-Running `quill include.md` creates a file called "include.html" with this content:
+`quill include.md` turns it into "include.html":
 
 ```html
 <p>This is what I must not forget:</p>
@@ -49,7 +49,7 @@ Running `quill include.md` creates a file called "include.html" with this conten
 A Markdown file is shown as it is written, also when it contains code blocks of
 its own.
 
-Write a post in a file called "markdown.md":
+Say you have a post called "markdown.md":
 
 ````markdown
 This is how I greet people:
@@ -58,7 +58,7 @@ This is how I greet people:
 ```
 ````
 
-Running `quill markdown.md` creates a file called "markdown.html" with this content:
+`quill markdown.md` turns it into "markdown.html":
 
 ````html
 <p>This is how I greet people:</p>
@@ -82,7 +82,7 @@ Wave.
 A broken include stops quill, so you never publish a post without its code. The
 error names the post, the line and the include.
 
-Write a post in a file called "broken.md":
+Say you have a post called "broken.md":
 
 ````markdown
 This file does not exist:
@@ -101,7 +101,7 @@ quill: broken.md:3: not found on GitHub: @github:tsundberg/quill@c2b87ef94c958da
 
 GitHub often shows a commit SHA as seven characters. An include needs all 40.
 
-Write a post in a file called "short.md":
+Say you have a post called "short.md":
 
 ````markdown
 This commit is too short:
@@ -121,7 +121,7 @@ quill: short.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c
 An include is written as `@github:owner/repo@commit:path`. Quill stops if a part
 is missing.
 
-Write a post in a file called "malformed.md":
+Say you have a post called "malformed.md":
 
 ````markdown
 The path is missing:
@@ -141,7 +141,7 @@ quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958d
 To show how an include is written, put it in a code block with more backticks.
 Quill leaves it as it is.
 
-Write a post in a file called "example.md":
+Say you have a post called "example.md":
 
 `````markdown
 An include looks like this:
@@ -152,7 +152,7 @@ An include looks like this:
 ````
 `````
 
-Running `quill example.md` creates a file called "example.html" with this content:
+`quill example.md` turns it into "example.html":
 
 ````html
 <p>An include looks like this:</p>
@@ -166,7 +166,7 @@ Running `quill example.md` creates a file called "example.html" with this conten
 An image path is relative to the post. Quill leaves the path as it is and does
 not copy the image, so keep the HTML file next to the post.
 
-Write a post in a file called "cat.md":
+Say you have a post called "cat.md":
 
 ```markdown
 # My cat
@@ -174,7 +174,7 @@ Write a post in a file called "cat.md":
 ![A sleeping cat](images/cat.png)
 ```
 
-Running `quill cat.md` creates a file called "cat.html" with this content:
+`quill cat.md` turns it into "cat.html":
 
 ```html
 <h1>My cat</h1>
@@ -187,7 +187,7 @@ Put `<!--more-->` on a line of its own where the introduction ends. Quill keeps
 the marker, so a blog platform can show only the introduction in a list of
 posts.
 
-Write a post in a file called "long.md":
+Say you have a post called "long.md":
 
 ```markdown
 This is the introduction.
@@ -197,7 +197,7 @@ This is the introduction.
 This is the rest of the post.
 ```
 
-Running `quill long.md` creates a file called "long.html" with this content:
+`quill long.md` turns it into "long.html":
 
 ```html
 <p>This is the introduction.</p>
@@ -210,7 +210,7 @@ Running `quill long.md` creates a file called "long.html" with this content:
 Quill drops all other HTML that you write in a post, and leaves a comment in its
 place. Use Markdown instead.
 
-Write a post in a file called "raw.md":
+Say you have a post called "raw.md":
 
 ```markdown
 Before the video.
@@ -220,7 +220,7 @@ Before the video.
 After the video.
 ```
 
-Running `quill raw.md` creates a file called "raw.html" with this content:
+`quill raw.md` turns it into "raw.html":
 
 ```html
 <p>Before the video.</p>

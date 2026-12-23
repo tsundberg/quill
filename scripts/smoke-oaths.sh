@@ -31,7 +31,7 @@ if [ "$bound" -eq 0 ]; then
   echo "SMOKE FAIL: no oath examples ran; check the paths in varar.config.json"
   fail=1
 else
-  sed -i.bak 's/creates a file called/makes a file called/' "$tmp/varar/using.md"
+  sed -i.bak 's/turns it into/makes it into/' "$tmp/varar/using.md"
   rm "$tmp/varar/using.md.bak"
   if (cd "$tmp" && go test ./... >/dev/null 2>&1); then
     echo "SMOKE FAIL: a drifted oath sentence did not turn go test red"
