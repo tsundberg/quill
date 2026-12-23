@@ -3,3 +3,5 @@ varar/caching.md
 varar/cli.md
 varar/include-rendering.md
 varar/include-syntax.md
+varar/using.md	Write a post in a file called "hello.md":
+varar/using.md	Running `quill hello.md` creates a file called "hello.html" with this content:

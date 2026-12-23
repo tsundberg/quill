@@ -66,8 +66,8 @@ files; `go build` produces one static binary with no runtime to install.
 - Test-first: oaths first (red), implementation (green), then review.
   Supervisor / worker / lawyer agent roles; agent rules will be included from
   tsundberg/tage at a pinned commit once quill can include files itself.
-- Right now no step definitions bind the oath examples yet (see
-  `oaths.steps.go`), so the oath suite runs zero examples and stays green.
+- Not every oath is bound yet. `varar.lock` lists the examples that run; their
+  steps are in `oaths.steps.go`.
   The guard test `TestOathExamplesAreBound` is restored when binding starts
   (see `rules/tdd.md`).
 - `scripts/smoke-oaths.sh` proves the suite can fail: it injects a plausible

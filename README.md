@@ -6,7 +6,7 @@ Turns Markdown posts into HTML, embedding source files from GitHub at a specific
 
 ## Documentation
 
-
+- [Using](varar/using.md) — How to work with Quill
 - [Include syntax](varar/include-syntax.md) — the `@github:` include directive, its selectors, and the fail-loud rules
 - [Rendering includes](varar/include-rendering.md) — how includes render as HTML
 - [Caching](varar/caching.md) — the on-disk cache
