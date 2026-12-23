@@ -1,5 +1,8 @@
 # Caching
 
+**Not built yet.** This page describes the plan. Today quill fetches every
+include from GitHub each time.
+
 Quill caches every fetched include on disk, keyed by the commit SHA, the
 repository path, and the selector. The default cache directory is
 `.quill/cache` under the working directory; the `--cache-dir` option overrides

@@ -17,8 +17,6 @@ type Ctx struct {
 func BuildRegistry() core.Registry {
 	s := varar.NewSteps[Ctx]()
 	registerUsing(s)
-	registerIncludeSyntax(s)
-	registerIncludeRendering(s)
 	registerCaching(s)
 	registerCli(s)
 	return s.Registry()

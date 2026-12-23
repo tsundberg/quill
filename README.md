@@ -7,9 +7,7 @@ Turns Markdown posts into HTML, embedding source files from GitHub at a specific
 ## Documentation
 
 - [Using](varar/using.md) — How to work with Quill
-- [Include syntax](varar/include-syntax.md) — the `@github:` include directive, its selectors, and the fail-loud rules
-- [Rendering includes](varar/include-rendering.md) — how includes render as HTML
-- [Caching](varar/caching.md) — the on-disk cache
+- [Caching](varar/caching.md) — the on-disk cache, not built yet
 - [Command line](varar/cli.md) — the command-line contract
 
 Read the oaths; they are the spec. Implementation follows them test-first.
@@ -21,9 +19,11 @@ quill post.md
 ```
 
 renders the Markdown post `post.md` as HTML in `post.html`, next to the post.
-An existing `post.html` is overwritten. Included source files are fetched from GitHub at their pinned
-commits and cached locally; pass `--cache-dir <dir>` to change where. The
-full command-line contract is specified in [Command line](varar/cli.md).
+An existing `post.html` is overwritten. Included source files are fetched from
+GitHub at their pinned commits. The full command-line contract is specified in
+[Command line](varar/cli.md).
+
+What quill might do later is listed in [Ideas](docs/ideas.md).
 
 ## Stack
 

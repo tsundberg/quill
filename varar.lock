@@ -4,8 +4,6 @@ varar/cli.md	Running `quill <post.md>` writes the rendered HTML to a file next t
 varar/cli.md	Running `quill` without a post prints "usage: quill <post.md>" on stderr and exits `1`
 varar/cli.md	Running `quill hello.md cat.md` prints "usage: quill <post.md>" on stderr and exits `1`
 varar/cli.md	Running `quill missing.md` prints "quill: open missing.md: no such file or directory" on stderr, exits `1` and creates no HTML file
-varar/include-rendering.md
-varar/include-syntax.md
 varar/using.md	Say you have a post called "hello.md":
 varar/using.md	`quill hello.md` turns it into "hello.html":
 varar/using.md	Say you have a post called "include.md":

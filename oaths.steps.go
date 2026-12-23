@@ -46,17 +46,9 @@ func registerUsing(s *varar.Steps[Ctx]) {
 		})
 }
 
-// Placeholder step bindings — one register function per oath, named after it.
-// The worker replaces these with real stimuli and sensors that drive Run.
-// Until then no example in these oaths is bound.
-//
-// Binding note (verified in the Go port): cucumber {string} captures
-// double-quoted cells, not backticked ones — the oaths' backticked directive
-// cells need literal backticks in the pattern plus a parameter type that
-// matches bare text, or custom parameter types.
-func registerIncludeSyntax(s *varar.Steps[Ctx])    {}
-func registerIncludeRendering(s *varar.Steps[Ctx]) {}
-func registerCaching(s *varar.Steps[Ctx])          {}
+// registerCaching is empty until the cache is built. No example in caching.md
+// is bound.
+func registerCaching(s *varar.Steps[Ctx]) {}
 
 // registerCli binds varar/cli.md: it runs quill through Run and compares what
 // the user sees, the message on stderr and the exit code, with the oath.
