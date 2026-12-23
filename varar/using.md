@@ -44,6 +44,26 @@ Running `quill include.md` creates a file called "include.html" with this conten
 </code></pre>
 ```
 
+## An include that is not found
+
+A broken include stops quill, so you never publish a post without its code. The
+error names the post, the line and the include.
+
+Write a post in a file called "broken.md":
+
+````markdown
+This file does not exist:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/missing
+```
+````
+
+Running `quill broken.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: broken.md:3: not found on GitHub: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/missing
+```
+
 ## Images
 
 An image path is relative to the post. Quill leaves the path as it is and does

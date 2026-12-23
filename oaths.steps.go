@@ -32,6 +32,18 @@ func registerUsing(s *varar.Steps[Ctx]) {
 			html, _ := os.ReadFile(filepath.Join(ctx.Dir, page))
 			return post, page, string(html), nil
 		})
+
+	s.Sensor("Running `quill {word}` creates no HTML file, exits `{int}` and prints this on stderr:",
+		func(ctx Ctx, post string, _ int, _ string) (string, int, string, error) {
+			defer os.RemoveAll(ctx.Dir)
+			message, code := runQuill(filepath.Join(ctx.Dir, post))
+			if pages, _ := filepath.Glob(filepath.Join(ctx.Dir, "*.html")); len(pages) > 0 {
+				return "", 0, "", fmt.Errorf("quill created %v", pages)
+			}
+			// The user types the bare file name, so leave out the temporary directory.
+			message = strings.ReplaceAll(message, ctx.Dir+string(filepath.Separator), "")
+			return post, code, message + "\n", nil
+		})
 }
 
 // Placeholder step bindings — one register function per oath, named after it.

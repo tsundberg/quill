@@ -2,6 +2,7 @@ package quill
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -11,22 +12,27 @@ import (
 
 // includePattern matches an include: an empty code block that names a file on
 // GitHub as @github:owner/repo@commit:path.
-var includePattern = regexp.MustCompile("(?m)^```@github:([^/\\s]+/[^@\\s]+)@([0-9a-f]{40}):(\\S+)\n```$")
+var includePattern = regexp.MustCompile("(?m)^```(@github:([^/\\s]+/[^@\\s]+)@([0-9a-f]{40}):(\\S+))\n```$")
+
+var errNotFound = errors.New("not found on GitHub")
 
 // gitHub is the client that fetches files. The timeout keeps a slow network
 // from hanging quill.
 var gitHub = http.Client{Timeout: 30 * time.Second}
 
 // resolveIncludes replaces every include in post with Markdown: a link to the
-// file on GitHub, followed by its content as a code block.
-func resolveIncludes(post []byte) ([]byte, error) {
+// file on GitHub, followed by its content as a code block. An error says where
+// in the file called name the broken include is.
+func resolveIncludes(name string, post []byte) ([]byte, error) {
 	var resolved bytes.Buffer
 	end := 0
 	for _, match := range includePattern.FindAllSubmatchIndex(post, -1) {
-		repo, commit, path := post[match[2]:match[3]], post[match[4]:match[5]], post[match[6]:match[7]]
+		include, repo := post[match[2]:match[3]], post[match[4]:match[5]]
+		commit, path := post[match[6]:match[7]], post[match[8]:match[9]]
 		content, err := fetch(fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s", repo, commit, path))
 		if err != nil {
-			return nil, err
+			line := bytes.Count(post[:match[0]], []byte("\n")) + 1
+			return nil, fmt.Errorf("%s:%d: %w: %s", name, line, err, include)
 		}
 		resolved.Write(post[end:match[0]])
 		fmt.Fprintf(&resolved, "*[%s](https://github.com/%s/blob/%s/%s)*\n\n", path, repo, commit, path)
@@ -45,6 +51,9 @@ func fetch(url string) ([]byte, error) {
 		return nil, err
 	}
 	defer response.Body.Close()
+	if response.StatusCode == http.StatusNotFound {
+		return nil, errNotFound
+	}
 	if response.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("%s: %s", url, response.Status)
 	}

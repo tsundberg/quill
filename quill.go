@@ -30,7 +30,7 @@ func Run(args []string, out, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "quill:", err)
 		return 1
 	}
-	document, err := render(post)
+	document, err := render(args[0], post)
 	if err != nil {
 		fmt.Fprintln(errOut, "quill:", err)
 		return 1
@@ -47,16 +47,17 @@ func Run(args []string, out, errOut io.Writer) int {
 const moreMarker = "<!--more-->"
 
 // render turns a post into HTML: only the content, without a page around it.
-// Includes become Markdown first, so goldmark renders them like the rest.
-func render(post []byte) (string, error) {
-	post, err := resolveIncludes(post)
+// Includes become Markdown first, so goldmark renders them like the rest. The
+// name of the post is only used in errors.
+func render(name string, post []byte) (string, error) {
+	post, err := resolveIncludes(name, post)
 	if err != nil {
 		return "", err
 	}
 	htmlRenderer := html.New(html.WithNodeRendererDecorator(ast.KindHTMLBlock, keepMoreMarker))
 	var content strings.Builder
 	if err := htmlRenderer.Render(&content, post, parser.New().Parse(post)); err != nil {
-		return "", err
+		return "", fmt.Errorf("%s: %w", name, err)
 	}
 	return content.String(), nil
 }

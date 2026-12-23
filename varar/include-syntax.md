@@ -86,8 +86,8 @@ These broken includes fail with exactly these errors:
 
 | broken include | build error |
 | --- | --- |
-| `@github:varar-dev/varar-examples@0000000000000000000000000000000000000000:java-junit-maven/src/main/java/examples/RomanNumerals.java#1-2` | `unknown commit` |
-| `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/NoSuchFile.java#1-2` | `path not found` |
+| `@github:varar-dev/varar-examples@0000000000000000000000000000000000000000:java-junit-maven/src/main/java/examples/RomanNumerals.java#1-2` | `not found on GitHub` |
+| `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/NoSuchFile.java#1-2` | `not found on GitHub` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java#1-99` | `line range outside file` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java#0-2` | `invalid line range` |
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7:java-junit-maven/src/main/java/examples/RomanNumerals.java#5-2` | `invalid line range` |
@@ -101,7 +101,7 @@ These broken includes fail with exactly these errors:
 | `@github:varar-dev/varar-examples@9f7f22eee99b42af0acf8811447a1a6e82c5acb7` | `malformed directive` |
 
 Every failure exits non-zero, writes no HTML, renders no empty code block, and
-names the post file and the failing directive in the error message.
+names the post file, the line and the failing directive in the error message.
 
 ## Under exploration — not yet specified
 
