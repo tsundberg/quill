@@ -12,6 +12,25 @@ Turns Markdown posts into HTML, embedding source files from GitHub at a specific
 
 Read the oaths; they are the spec. Implementation follows them test-first.
 
+## Installing
+
+Quill needs [Go](https://go.dev/dl/). On a Mac with Homebrew, `brew install go`
+installs it. Then install quill:
+
+```sh
+go install github.com/tsundberg/quill/cmd/quill@latest
+```
+
+Go puts the program in `~/go/bin`. If your terminal answers `command not found:
+quill`, add that folder to your path and try again:
+
+```sh
+echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Run the same `go install` command again to get the latest version.
+
 ## Running the tool
 
 ```sh
