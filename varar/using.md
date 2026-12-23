@@ -184,6 +184,25 @@ Running `quill outside.md` creates no HTML file, exits `1` and prints this on st
 quill: outside.md:3: line range outside file: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#25-99
 ```
 
+## An include with lines in the wrong order
+
+Write the first line before the last. Lines are counted from 1.
+
+Say you have a post called "order.md":
+
+````markdown
+These lines are in the wrong order:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#6-3
+```
+````
+
+Running `quill order.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: order.md:3: invalid line range: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#6-3
+```
+
 ## Showing an include
 
 To show how an include is written, put it in a code block with more backticks.

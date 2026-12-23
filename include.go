@@ -25,7 +25,8 @@ var (
 	errMalformed   = errors.New("malformed include")
 	errShortCommit = errors.New("the commit needs all 40 characters")
 	errNotFound    = errors.New("not found on GitHub")
-	errLineRange   = errors.New("line range outside file")
+	errLineRange   = errors.New("invalid line range")
+	errOutsideFile = errors.New("line range outside file")
 )
 
 // gitHub is the client that fetches files. The timeout keeps a slow network
@@ -95,8 +96,11 @@ func selectLines(content []byte, first, last string) ([]byte, error) {
 	lines := bytes.SplitAfter(bytes.TrimSuffix(content, []byte("\n")), []byte("\n"))
 	from, fromErr := strconv.Atoi(first)
 	to, toErr := strconv.Atoi(last)
-	if fromErr != nil || toErr != nil || from < 1 || to < from || to > len(lines) {
+	if fromErr != nil || toErr != nil || from < 1 || to < from {
 		return nil, errLineRange
+	}
+	if to > len(lines) {
+		return nil, errOutsideFile
 	}
 	return bytes.Join(lines[from-1:to], nil), nil
 }

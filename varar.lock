@@ -22,6 +22,8 @@ varar/using.md	Say you have a post called "malformed.md":
 varar/using.md	Running `quill malformed.md` creates no HTML file, exits `1` and prints this on stderr:
 varar/using.md	Say you have a post called "outside.md":
 varar/using.md	Running `quill outside.md` creates no HTML file, exits `1` and prints this on stderr:
+varar/using.md	Say you have a post called "order.md":
+varar/using.md	Running `quill order.md` creates no HTML file, exits `1` and prints this on stderr:
 varar/using.md	Say you have a post called "example.md":
 varar/using.md	`quill example.md` turns it into "example.html":
 varar/using.md	Say you have a post called "cat.md":
