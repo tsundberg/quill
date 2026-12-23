@@ -32,3 +32,14 @@ func TestSpacesAtTheEndOfAnIncludeAreIgnored(t *testing.T) {
 		t.Errorf("got %v, want %v", err, errShortCommit)
 	}
 }
+
+func TestIncludeAfterAListWithCodeIsFound(t *testing.T) {
+	post := "- ```java\n  int a;\n  ```\n\n```@github:owner/repo@short:path\n```\n"
+
+	_, err := resolveIncludes("post.md", []byte(post))
+
+	// Quill has found the include when it complains about the commit.
+	if !errors.Is(err, errShortCommit) {
+		t.Errorf("got %v, want %v", err, errShortCommit)
+	}
+}
