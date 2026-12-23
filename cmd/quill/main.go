@@ -1,14 +1,12 @@
-// Command quill is the CLI entry point: quill <post.md> [--cache-dir <dir>].
+// Command quill is the CLI entry point: quill <post.md>.
 package main
 
 import (
-	"fmt"
+	"os"
 
 	"github.com/tsundberg/quill"
 )
 
 func main() {
-	// Hello-world milestone: print the greeting. The real render path
-	// (quill.Run) comes later, driven by the oaths in varar/.
-	fmt.Println(quill.Hello())
+	os.Exit(quill.Run(os.Args[1:], os.Stdout, os.Stderr))
 }
