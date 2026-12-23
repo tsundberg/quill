@@ -27,10 +27,14 @@ full command-line contract is specified in [Command line](varar/cli.md).
 
 ## Stack
 
-Go · [Varar](https://varar.dev) · [goldmark](https://github.com/yuin/goldmark) — decisions recorded in
-[ADR 0001: Go CLI](docs/adr/0001-go-cli.md),
-[ADR 0002: Varar for documentation](docs/adr/0002-varar-documentation.md) and
-[ADR 0003: goldmark for Markdown](docs/adr/0003-goldmark-for-markdown.md).
+Go · [Varar](https://varar.dev) · [goldmark](https://github.com/yuin/goldmark)
+
+Decisions recorded in
+
+* [ADR 0001: Go CLI](docs/adr/0001-go-cli.md),
+* [ADR 0002: Varar for documentation](docs/adr/0002-varar-documentation.md),
+* [ADR 0003: goldmark for Markdown](docs/adr/0003-goldmark-for-markdown.md) and
+* [ADR 0004: Include examples in this repository](docs/adr/0004-include-examples-in-this-repository.md).
 
 ## Development
 
