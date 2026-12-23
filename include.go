@@ -19,7 +19,8 @@ var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$"
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path, optionally followed by the first
 // and last line to include as #first-last, or #Lfirst-Llast as GitHub writes it.
-var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#L?([0-9]+)-L?([0-9]+))?\n```$")
+// Without the last line, only the first is included.
+var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#L?([0-9]+)(?:-L?([0-9]+))?)?\n```$")
 
 var (
 	errMalformed   = errors.New("malformed include")
@@ -81,10 +82,15 @@ func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 	}
 	anchor := ""
 	if first, last := string(include[4]), string(include[5]); first != "" {
+		anchor = "#L" + first
+		if last == "" {
+			last = first
+		} else {
+			anchor += "-L" + last
+		}
 		if content, err = selectLines(content, first, last); err != nil {
 			return nil, 0, err
 		}
-		anchor = "#L" + first + "-L" + last
 	}
 	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s%s)*\n\n%s", path, repo, commit, path, anchor, codeBlock(content))
 	return markdown, len(include[0]), nil

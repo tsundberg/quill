@@ -99,6 +99,28 @@ This is my first scenario:
 </code></pre>
 ```
 
+## Including a single line
+
+Leave out the last line to include only one.
+
+Say you have a post called "line.md":
+
+````markdown
+This is the name of the scenario:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#L3
+```
+````
+
+`quill line.md` turns it into "line.html":
+
+```html
+<p>This is the name of the scenario:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/greeting.feature#L3">testdata/includes/greeting.feature</a></em></p>
+<pre><code>  Scenario: Greeting one person
+</code></pre>
+```
+
 ## Including Markdown
 
 A Markdown file is shown as it is written, also when it contains code blocks of
