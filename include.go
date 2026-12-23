@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+	"strings"
 	"time"
 )
 
@@ -67,12 +68,18 @@ func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 
 // codeBlock returns content as a Markdown code block. The fences have more
 // backticks than any run of them in content, so content never ends the block.
+// The closing fence needs a line of its own, also when content has no final
+// line break.
 func codeBlock(content []byte) string {
 	fence := "```"
 	for bytes.Contains(content, []byte(fence)) {
 		fence += "`"
 	}
-	return fence + "\n" + string(content) + fence
+	code := string(content)
+	if !strings.HasSuffix(code, "\n") {
+		code += "\n"
+	}
+	return fence + "\n" + code + fence
 }
 
 // fetchFile returns the content of the file at path in a repository on GitHub,
