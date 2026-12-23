@@ -9,3 +9,9 @@ error names the post file and the failing directive on stderr.
 
 The `--cache-dir <dir>` option overrides the default cache directory
 `.quill/cache`.
+
+## Missing post
+
+Quill needs to know which post to render.
+
+Running `quill` without a post prints "usage: quill <post.md>" on stderr and exits `1`.

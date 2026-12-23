@@ -4,6 +4,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/varar-dev/varar/go/varar"
 )
@@ -43,4 +44,21 @@ func registerUsing(s *varar.Steps[Ctx]) {
 func registerIncludeSyntax(s *varar.Steps[Ctx])    {}
 func registerIncludeRendering(s *varar.Steps[Ctx]) {}
 func registerCaching(s *varar.Steps[Ctx])          {}
-func registerCli(s *varar.Steps[Ctx])              {}
+
+// registerCli binds varar/cli.md: it runs quill through Run and compares what
+// the user sees, the message on stderr and the exit code, with the oath.
+func registerCli(s *varar.Steps[Ctx]) {
+	s.Sensor("Running `quill` without a post prints {string} on stderr and exits `{int}`.",
+		func(ctx Ctx, _ string, _ int) (string, int, error) {
+			message, code := runQuill()
+			return message, code, nil
+		})
+}
+
+// runQuill runs quill with args and returns what the user sees when it fails:
+// the message on stderr, without surrounding whitespace, and the exit code.
+func runQuill(args ...string) (message string, code int) {
+	var errOut strings.Builder
+	code = Run(args, io.Discard, &errOut)
+	return strings.TrimSpace(errOut.String()), code
+}
