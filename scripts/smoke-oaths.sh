@@ -14,8 +14,8 @@ tar --exclude='./.git' --exclude='./.quill' --exclude='./quill' -cf - -C "$REPO_
 
 fail=0
 
-# 1. Plausible defect: put a stray word in the document title.
-sed -i.bak 's/<title>/<title>Untitled/' "$tmp/quill.go"
+# 1. Plausible defect: give the HTML file the wrong extension.
+sed -i.bak 's/".html"/".htm"/' "$tmp/quill.go"
 rm "$tmp/quill.go.bak"
 if (cd "$tmp" && go test ./... >/dev/null 2>&1); then
   echo "SMOKE FAIL: a plausible defect in quill.go did not turn go test red"

@@ -8,12 +8,10 @@ package quill
 
 import (
 	"fmt"
-	stdhtml "html"
 	"io"
 	"os"
 	"strings"
 
-	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
 	"github.com/yuin/goldmark/v2/renderer/html"
 )
@@ -43,59 +41,11 @@ func Run(args []string, out, errOut io.Writer) int {
 	return 0
 }
 
-// render turns a post into a complete HTML document. goldmark renders the
-// body; the first level 1 heading also names the document. A post without one
-// gets no title element.
+// render turns a post into HTML: only the content, without a page around it.
 func render(post []byte) (string, error) {
-	doc := parser.New().Parse(post)
-	var body strings.Builder
-	if err := html.New().Render(&body, post, doc); err != nil {
+	var content strings.Builder
+	if err := html.New().Render(&content, post, parser.New().Parse(post)); err != nil {
 		return "", err
 	}
-	var titleLine string
-	if text := title(post, doc); text != "" {
-		titleLine = "    <title>" + stdhtml.EscapeString(text) + "</title>\n"
-	}
-	return `<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-` + titleLine + `  </head>
-  <body>
-` + body.String() + `  </body>
-</html>
-`, nil
-}
-
-// title returns the text of the first level 1 heading without its markup, or
-// an empty string when the post has no such heading.
-func title(post []byte, doc ast.Node) string {
-	for node := range doc.Children() {
-		if heading, ok := node.(*ast.Heading); ok && heading.Level == 1 {
-			return plainText(post, heading)
-		}
-	}
-	return ""
-}
-
-// plainText joins the text, code and link addresses in node on one line,
-// leaving out the markup.
-func plainText(post []byte, node ast.Node) string {
-	var text strings.Builder
-	for child := range node.Children() {
-		switch child := child.(type) {
-		case *ast.Text:
-			text.WriteString(child.Value.Value(post))
-			if child.SoftLineBreak() || child.HardLineBreak() {
-				text.WriteString(" ")
-			}
-		case *ast.CodeSpan:
-			text.WriteString(child.Value.Value(post))
-		case *ast.AutoLink:
-			text.WriteString(child.Label.Value(post))
-		default:
-			text.WriteString(plainText(post, child))
-		}
-	}
-	return text.String()
+	return content.String(), nil
 }
