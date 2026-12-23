@@ -55,6 +55,35 @@ Running `quill cat.md` creates a file called "cat.html" with this content:
 </html>
 ```
 
+## Markup in the title
+
+A level 1 heading can contain markup. The heading keeps it, but the title in
+the HTML file is plain text.
+
+Write a post in a file called "markup.md":
+
+```markdown
+# My *first* post about `quill`
+
+It has markup in the heading.
+```
+
+Running `quill markup.md` creates a file called "markup.html" with this content:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>My first post about quill</title>
+  </head>
+  <body>
+<h1>My <em>first</em> post about <code>quill</code></h1>
+<p>It has markup in the heading.</p>
+  </body>
+</html>
+```
+
 ## Posts without a title
 
 A post does not need a level 1 heading. Without one, the HTML file has no

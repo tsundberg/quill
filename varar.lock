@@ -10,5 +10,7 @@ varar/using.md	Write a post in a file called "hello.md":
 varar/using.md	Running `quill hello.md` creates a file called "hello.html" with this content:
 varar/using.md	Write a post in a file called "cat.md":
 varar/using.md	Running `quill cat.md` creates a file called "cat.html" with this content:
+varar/using.md	Write a post in a file called "markup.md":
+varar/using.md	Running `quill markup.md` creates a file called "markup.html" with this content:
 varar/using.md	Write a post in a file called "note.md":
 varar/using.md	Running `quill note.md` creates a file called "note.html" with this content:
