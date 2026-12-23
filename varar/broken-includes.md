@@ -118,3 +118,20 @@ Running `quill quote.md` creates no HTML file, exits `1` and prints this on stde
 ```text
 quill: quote.md:3: include in a quote: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
 ```
+
+## An include in a list
+
+Quill can't include a file in a list either. Put the include outside it.
+
+Say you have a post called "list.md":
+
+````markdown
+- ```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+  ```
+````
+
+Running `quill list.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: list.md:1: include in a list: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+```

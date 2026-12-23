@@ -10,11 +10,10 @@ import (
 	"strconv"
 	"strings"
 	"time"
-)
 
-// fencePattern matches a line that starts or ends a code block: the > signs if
-// it is in a quote, the fence and the text after it.
-var fencePattern = regexp.MustCompile("(?m)^([ \t>]*)(`{3,}|~{3,})[ \t]*([^`\n]*)$")
+	"github.com/yuin/goldmark/v2/ast"
+	"github.com/yuin/goldmark/v2/parser"
+)
 
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path, optionally followed by the first
@@ -27,6 +26,7 @@ var (
 	errMalformed   = errors.New("malformed include")
 	errShortCommit = errors.New("the commit needs all 40 characters")
 	errInQuote     = errors.New("include in a quote")
+	errInList      = errors.New("include in a list")
 	errNotFound    = errors.New("not found on GitHub")
 	errLineRange   = errors.New("invalid line range")
 	errOutsideFile = errors.New("line range outside file")
@@ -43,43 +43,48 @@ var gitHub = http.Client{Timeout: 30 * time.Second}
 func resolveIncludes(name string, post []byte) ([]byte, error) {
 	var resolved bytes.Buffer
 	end := 0
-	block := "" // the fence that started the code block we are in, if any
-	for _, match := range fencePattern.FindAllSubmatchIndex(post, -1) {
-		start, fence, info := match[0], string(post[match[4]:match[5]]), post[match[6]:match[7]]
-		quoted := bytes.Contains(post[match[2]:match[3]], []byte(">"))
-		include := bytes.HasPrefix(info, []byte("@github:"))
-		switch {
-		case start < end:
-			// The last line of the include that was just resolved.
-		case quoted && (block != "" || !include):
-			// A code block in a quote never starts or ends one outside it.
-		case block != "":
-			if strings.HasPrefix(fence, block) && len(info) == 0 {
-				block = ""
-			}
-		case !include:
-			block = fence
-		default:
-			markdown, length, err := resolveInclude(post[start:])
-			if err != nil {
-				line := bytes.Count(post[:start], []byte("\n")) + 1
-				return nil, fmt.Errorf("%s:%d: %w: %s", name, line, err, info)
-			}
-			resolved.Write(post[end:start])
-			resolved.Write(markdown)
-			end = start + length
+	err := ast.Walk(parser.New().Parse(post), func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+		block, ok := node.(*ast.CodeBlock)
+		if !ok || !entering {
+			return ast.WalkContinue, nil
 		}
+		info := block.Info.Str(post)
+		if !strings.HasPrefix(info, "@github:") {
+			return ast.WalkContinue, nil
+		}
+		start := block.Pos()
+		markdown, length, err := resolveIncludeIn(block.Parent(), post[start:])
+		if err != nil {
+			line := bytes.Count(post[:start], []byte("\n")) + 1
+			return ast.WalkStop, fmt.Errorf("%s:%d: %w: %s", name, line, err, info)
+		}
+		resolved.Write(post[end:start])
+		resolved.Write(markdown)
+		end = start + length
+		return ast.WalkContinue, nil
+	})
+	if err != nil {
+		return nil, err
 	}
 	resolved.Write(post[end:])
 	return resolved.Bytes(), nil
 }
 
+// resolveIncludeIn resolves the include at the start of text, unless its parent
+// is a quote or a list.
+func resolveIncludeIn(parent ast.Node, text []byte) (markdown []byte, length int, err error) {
+	switch parent.Kind() {
+	case ast.KindBlockquote:
+		return nil, 0, errInQuote
+	case ast.KindListItem:
+		return nil, 0, errInList
+	}
+	return resolveInclude(text)
+}
+
 // resolveInclude returns the Markdown that replaces the include at the start of
 // text, and the length of that include.
 func resolveInclude(text []byte) (markdown []byte, length int, err error) {
-	if bytes.HasPrefix(bytes.TrimLeft(text, " \t"), []byte(">")) {
-		return nil, 0, errInQuote
-	}
 	include := includePattern.FindSubmatch(text)
 	if include == nil {
 		return nil, 0, errMalformed
