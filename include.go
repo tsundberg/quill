@@ -18,8 +18,8 @@ var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$"
 
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path, optionally followed by the first
-// and last line to include as #first-last.
-var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#([0-9]+)-([0-9]+))?\n```$")
+// and last line to include as #first-last, or #Lfirst-Llast as GitHub writes it.
+var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#L?([0-9]+)-L?([0-9]+))?\n```$")
 
 var (
 	errMalformed   = errors.New("malformed include")

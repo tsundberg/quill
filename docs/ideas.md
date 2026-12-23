@@ -3,8 +3,6 @@
 Things quill might do one day. None of this works today. When an idea is built,
 it becomes a section in [Using](../varar/using.md) and leaves this list.
 
-- **Line ranges as GitHub writes them.** Accept `#L3-L6` as well as `#3-6`, so
-  a range can be pasted from the address on GitHub.
 - **Anchors.** Include from the one line that contains a certain text to the end
   of its block, or to a line with a stop text. Braces in strings and comments
   must not count when looking for the end of the block. An anchor that matches

@@ -20,6 +20,8 @@ varar/using.md	Say you have a post called "include.md":
 varar/using.md	`quill include.md` turns it into "include.html":
 varar/using.md	Say you have a post called "lines.md":
 varar/using.md	`quill lines.md` turns it into "lines.html":
+varar/using.md	Say you have a post called "selected.md":
+varar/using.md	`quill selected.md` turns it into "selected.html":
 varar/using.md	Say you have a post called "markdown.md":
 varar/using.md	`quill markdown.md` turns it into "markdown.html":
 varar/using.md	Say you have a post called "example.md":

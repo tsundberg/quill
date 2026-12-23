@@ -73,6 +73,32 @@ This is my first scenario:
 </code></pre>
 ```
 
+## Copying the lines from GitHub
+
+When you select lines on GitHub, the address ends with something like `#L3-L6`.
+You can paste that as it is.
+
+Say you have a post called "selected.md":
+
+````markdown
+This is my first scenario:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#L3-L6
+```
+````
+
+`quill selected.md` turns it into "selected.html":
+
+```html
+<p>This is my first scenario:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/greeting.feature#L3-L6">testdata/includes/greeting.feature</a></em></p>
+<pre><code>  Scenario: Greeting one person
+    Given a person called &quot;Ada&quot;
+    When I greet them
+    Then I say &quot;Hello Ada&quot;
+</code></pre>
+```
+
 ## Including Markdown
 
 A Markdown file is shown as it is written, also when it contains code blocks of
