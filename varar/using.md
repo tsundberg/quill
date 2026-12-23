@@ -136,6 +136,31 @@ Running `quill malformed.md` creates no HTML file, exits `1` and prints this on 
 quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
 ```
 
+## Showing an include
+
+To show how an include is written, put it in a code block with more backticks.
+Quill leaves it as it is.
+
+Write a post in a file called "example.md":
+
+`````markdown
+An include looks like this:
+
+````
+```@github:owner/repo@commit:path
+```
+````
+`````
+
+Running `quill example.md` creates a file called "example.html" with this content:
+
+````html
+<p>An include looks like this:</p>
+<pre><code>```@github:owner/repo@commit:path
+```
+</code></pre>
+````
+
 ## Images
 
 An image path is relative to the post. Quill leaves the path as it is and does

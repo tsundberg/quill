@@ -18,6 +18,8 @@ varar/using.md	Write a post in a file called "short.md":
 varar/using.md	Running `quill short.md` creates no HTML file, exits `1` and prints this on stderr:
 varar/using.md	Write a post in a file called "malformed.md":
 varar/using.md	Running `quill malformed.md` creates no HTML file, exits `1` and prints this on stderr:
+varar/using.md	Write a post in a file called "example.md":
+varar/using.md	Running `quill example.md` creates a file called "example.html" with this content:
 varar/using.md	Write a post in a file called "cat.md":
 varar/using.md	Running `quill cat.md` creates a file called "cat.html" with this content:
 varar/using.md	Write a post in a file called "long.md":

@@ -11,9 +11,9 @@ import (
 	"time"
 )
 
-// openingPattern matches the first line of every code block that is meant to be
-// an include, also when the rest of it is malformed.
-var openingPattern = regexp.MustCompile("(?m)^[ \t]*(?:`{3,}|~{3,})[ \t]*(@github:.*)$")
+// fencePattern matches a line that starts or ends a code block: the fence and
+// the text after it.
+var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$")
 
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path.
@@ -30,21 +30,34 @@ var (
 var gitHub = http.Client{Timeout: 30 * time.Second}
 
 // resolveIncludes replaces every include in post with Markdown: a link to the
-// file on GitHub, followed by its content as a code block. An error says where
-// in the file called name the broken include is.
+// file on GitHub, followed by its content as a code block. An include inside
+// another code block is an example and stays as it is. An error says where in the
+// file called name the broken include is.
 func resolveIncludes(name string, post []byte) ([]byte, error) {
 	var resolved bytes.Buffer
 	end := 0
-	for _, opening := range openingPattern.FindAllSubmatchIndex(post, -1) {
-		start := opening[0]
-		markdown, length, err := resolveInclude(post[start:])
-		if err != nil {
-			line := bytes.Count(post[:start], []byte("\n")) + 1
-			return nil, fmt.Errorf("%s:%d: %w: %s", name, line, err, post[opening[2]:opening[3]])
+	block := "" // the fence that started the code block we are in, if any
+	for _, match := range fencePattern.FindAllSubmatchIndex(post, -1) {
+		start, fence, info := match[0], string(post[match[2]:match[3]]), post[match[4]:match[5]]
+		switch {
+		case start < end:
+			// The last line of the include that was just resolved.
+		case block != "":
+			if strings.HasPrefix(fence, block) && len(info) == 0 {
+				block = ""
+			}
+		case !bytes.HasPrefix(info, []byte("@github:")):
+			block = fence
+		default:
+			markdown, length, err := resolveInclude(post[start:])
+			if err != nil {
+				line := bytes.Count(post[:start], []byte("\n")) + 1
+				return nil, fmt.Errorf("%s:%d: %w: %s", name, line, err, info)
+			}
+			resolved.Write(post[end:start])
+			resolved.Write(markdown)
+			end = start + length
 		}
-		resolved.Write(post[end:start])
-		resolved.Write(markdown)
-		end = start + length
 	}
 	resolved.Write(post[end:])
 	return resolved.Bytes(), nil
