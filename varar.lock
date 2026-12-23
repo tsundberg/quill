@@ -12,3 +12,5 @@ varar/using.md	Write a post in a file called "cat.md":
 varar/using.md	Running `quill cat.md` creates a file called "cat.html" with this content:
 varar/using.md	Write a post in a file called "long.md":
 varar/using.md	Running `quill long.md` creates a file called "long.html" with this content:
+varar/using.md	Write a post in a file called "raw.md":
+varar/using.md	Running `quill raw.md` creates a file called "raw.html" with this content:

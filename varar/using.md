@@ -62,3 +62,26 @@ Running `quill long.md` creates a file called "long.html" with this content:
 <!--more-->
 <p>This is the rest of the post.</p>
 ```
+
+## Raw HTML
+
+Quill drops all other HTML that you write in a post, and leaves a comment in its
+place. Use Markdown instead.
+
+Write a post in a file called "raw.md":
+
+```markdown
+Before the video.
+
+<iframe src="https://example.com/video"></iframe>
+
+After the video.
+```
+
+Running `quill raw.md` creates a file called "raw.html" with this content:
+
+```html
+<p>Before the video.</p>
+<!-- raw HTML omitted -->
+<p>After the video.</p>
+```
