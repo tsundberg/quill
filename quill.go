@@ -47,7 +47,12 @@ func Run(args []string, out, errOut io.Writer) int {
 const moreMarker = "<!--more-->"
 
 // render turns a post into HTML: only the content, without a page around it.
+// Includes become Markdown first, so goldmark renders them like the rest.
 func render(post []byte) (string, error) {
+	post, err := resolveIncludes(post)
+	if err != nil {
+		return "", err
+	}
 	htmlRenderer := html.New(html.WithNodeRendererDecorator(ast.KindHTMLBlock, keepMoreMarker))
 	var content strings.Builder
 	if err := htmlRenderer.Render(&content, post, parser.New().Parse(post)); err != nil {

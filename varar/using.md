@@ -19,6 +19,31 @@ Running `quill hello.md` creates a file called "hello.html" with this content:
 <p>This is my first post.</p>
 ```
 
+## Including a file
+
+An include is an empty code block that names a file on GitHub. Quill fetches the
+file and shows it as code, with the file name above it as a link to GitHub. The
+full commit SHA pins the version, so the post stays the same when the file
+changes.
+
+Write a post in a file called "include.md":
+
+````markdown
+This is what I must not forget:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+```
+````
+
+Running `quill include.md` creates a file called "include.html" with this content:
+
+```html
+<p>This is what I must not forget:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/notes">testdata/includes/notes</a></em></p>
+<pre><code>Remember to say hello.
+</code></pre>
+```
+
 ## Images
 
 An image path is relative to the post. Quill leaves the path as it is and does
