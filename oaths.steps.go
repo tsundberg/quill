@@ -53,6 +53,12 @@ func registerCli(s *varar.Steps[Ctx]) {
 			message, code := runQuill()
 			return message, code, nil
 		})
+
+	s.Sensor("Running `quill {word} {word}` prints {string} on stderr and exits `{int}`.",
+		func(ctx Ctx, first, second, _ string, _ int) (string, string, string, int, error) {
+			message, code := runQuill(first, second)
+			return first, second, message, code, nil
+		})
 }
 
 // runQuill runs quill with args and returns what the user sees when it fails:
