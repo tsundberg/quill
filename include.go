@@ -12,9 +12,9 @@ import (
 	"time"
 )
 
-// fencePattern matches a line that starts or ends a code block: the fence and
-// the text after it.
-var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$")
+// fencePattern matches a line that starts or ends a code block: the > signs if
+// it is in a quote, the fence and the text after it.
+var fencePattern = regexp.MustCompile("(?m)^([ \t>]*)(`{3,}|~{3,})[ \t]*([^`\n]*)$")
 
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path, optionally followed by the first
@@ -26,6 +26,7 @@ var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@(
 var (
 	errMalformed   = errors.New("malformed include")
 	errShortCommit = errors.New("the commit needs all 40 characters")
+	errInQuote     = errors.New("include in a quote")
 	errNotFound    = errors.New("not found on GitHub")
 	errLineRange   = errors.New("invalid line range")
 	errOutsideFile = errors.New("line range outside file")
@@ -44,15 +45,19 @@ func resolveIncludes(name string, post []byte) ([]byte, error) {
 	end := 0
 	block := "" // the fence that started the code block we are in, if any
 	for _, match := range fencePattern.FindAllSubmatchIndex(post, -1) {
-		start, fence, info := match[0], string(post[match[2]:match[3]]), post[match[4]:match[5]]
+		start, fence, info := match[0], string(post[match[4]:match[5]]), post[match[6]:match[7]]
+		quoted := bytes.Contains(post[match[2]:match[3]], []byte(">"))
+		include := bytes.HasPrefix(info, []byte("@github:"))
 		switch {
 		case start < end:
 			// The last line of the include that was just resolved.
+		case quoted && (block != "" || !include):
+			// A code block in a quote never starts or ends one outside it.
 		case block != "":
 			if strings.HasPrefix(fence, block) && len(info) == 0 {
 				block = ""
 			}
-		case !bytes.HasPrefix(info, []byte("@github:")):
+		case !include:
 			block = fence
 		default:
 			markdown, length, err := resolveInclude(post[start:])
@@ -72,6 +77,9 @@ func resolveIncludes(name string, post []byte) ([]byte, error) {
 // resolveInclude returns the Markdown that replaces the include at the start of
 // text, and the length of that include.
 func resolveInclude(text []byte) (markdown []byte, length int, err error) {
+	if bytes.HasPrefix(bytes.TrimLeft(text, " \t"), []byte(">")) {
+		return nil, 0, errInQuote
+	}
 	include := includePattern.FindSubmatch(text)
 	if include == nil {
 		return nil, 0, errMalformed
