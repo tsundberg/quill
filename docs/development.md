@@ -73,13 +73,8 @@ files; `go build` produces one static binary with no runtime to install.
   It also fails when no oath examples run. CI runs it on every push.
 - `varar.lock` is Varar's drift baseline — commit it. `VARAR_UPDATE=1 go test`
   accepts drift.
-- The oaths fetch their pinned fixtures from GitHub on first run, then run
-  from the local cache.
-- Binding note (verified in the Go port): cucumber `{string}` captures
-  double-quoted cells, not backticked ones — the oaths' backticked directive
-  cells need literal backticks in the pattern plus a parameter type that
-  matches bare text, or custom parameter types. This is the first open
-  exploration item for the implementation phase.
+- The include oaths fetch their pinned examples from GitHub on every run, so the
+  tests need network access.
 
 ## Upgrading Varar
 
