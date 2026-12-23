@@ -83,6 +83,26 @@ Running `quill short.md` creates no HTML file, exits `1` and prints this on stde
 quill: short.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c2b87ef:testdata/includes/notes
 ```
 
+## An include that is malformed
+
+An include is written as `@github:owner/repo@commit:path`. Quill stops if a part
+is missing.
+
+Write a post in a file called "malformed.md":
+
+````markdown
+The path is missing:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
+```
+````
+
+Running `quill malformed.md` creates no HTML file, exits `1` and prints this on stderr:
+
+```text
+quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725
+```
+
 ## Images
 
 An image path is relative to the post. Quill leaves the path as it is and does
