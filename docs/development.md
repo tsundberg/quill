@@ -71,7 +71,7 @@ files; `go build` produces one static binary with no runtime to install.
   The guard test `TestOathExamplesAreBound` is restored when binding starts
   (see `rules/tdd.md`).
 - `scripts/smoke-oaths.sh` proves the suite can fail: it injects a plausible
-  defect and, once oath examples are bound, a drifted `varar.lock` into a
+  defect and, once oath examples are bound, a reworded oath sentence into a
   temporary copy and expects red. CI runs it on every push.
 - `varar.lock` is Varar's drift baseline — commit it. `VARAR_UPDATE=1 go test`
   accepts drift.

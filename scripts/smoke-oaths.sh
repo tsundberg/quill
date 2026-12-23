@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Smoke contract: prove the test suite can fail.
 # 1. A plausible defect in production code must turn go test red (unit level).
-# 2. A drifted varar.lock must turn go test red (oath level). While zero oath
-#    examples are bound, the oath check is skipped with a notice.
+# 2. A bound oath sentence that no longer matches its step must turn go test
+#    red (oath level). While zero oath examples are bound, the oath check is
+#    skipped with a notice.
 # Runs against a temporary copy; the working tree is never touched.
 set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
@@ -24,17 +25,18 @@ else
 fi
 cp "$REPO_ROOT/hello.go" "$tmp/hello.go"
 
-# 2. Oath drift: a lock entry naming an example that matches no step.
+# 2. Oath drift: reword a bound sentence so it no longer matches its step.
 bound=$(cd "$tmp" && go test -run TestVarar -v 2>&1 | grep -c "RUN.*TestVarar/" || true)
 if [ "$bound" -eq 0 ]; then
   echo "notice: no bound oath examples yet; oath drift check skipped"
 else
-  printf 'varar/include-syntax.md\tDrifted example sentence that matches no step\n' >> "$tmp/varar.lock"
+  sed -i.bak 's/creates a file called/makes a file called/' "$tmp/varar/using.md"
+  rm "$tmp/varar/using.md.bak"
   if (cd "$tmp" && go test ./... >/dev/null 2>&1); then
-    echo "SMOKE FAIL: a drifted varar.lock did not turn go test red"
+    echo "SMOKE FAIL: a drifted oath sentence did not turn go test red"
     fail=1
   else
-    echo "ok: oath suite caught a drifted varar.lock"
+    echo "ok: oath suite caught a drifted oath sentence"
   fi
 fi
 
