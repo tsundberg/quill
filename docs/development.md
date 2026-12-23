@@ -40,13 +40,13 @@ You do not need to know Go to follow these steps.
 
    ```sh
    go build ./cmd/quill
-   ./quill
+   ./quill post.md
    ```
 
    `go build` compiles the CLI into a single static binary named `quill` in
-   the project root (gitignored); `./quill` runs that binary — right now it
-   prints `Hello, World!`. `go run ./cmd/quill` is the shortcut that compiles
-   and runs in one step without leaving a binary behind.
+   the project root (gitignored); `./quill post.md` runs that binary and
+   creates `post.html` next to the post. `go run ./cmd/quill post.md` is the shortcut that
+   compiles and runs in one step without leaving a binary behind.
 
 Go concepts you will meet immediately: `go.mod` declares the module and its
 dependencies (no separate dependency manager); `go test` runs all `_test.go`

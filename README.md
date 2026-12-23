@@ -17,11 +17,11 @@ Read the oaths; they are the spec. Implementation follows them test-first.
 ## Running the tool
 
 ```sh
-quill post.md > post.html
+quill post.md
 ```
 
-renders the Markdown post `post.md` as HTML on stdout — redirect it to a file
-as above. Included source files are fetched from GitHub at their pinned
+renders the Markdown post `post.md` as HTML in `post.html`, next to the post.
+An existing `post.html` is overwritten. Included source files are fetched from GitHub at their pinned
 commits and cached locally; pass `--cache-dir <dir>` to change where. The
 full command-line contract is specified in [Command line](varar/cli.md).
 
