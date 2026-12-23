@@ -54,3 +54,28 @@ Running `quill cat.md` creates a file called "cat.html" with this content:
   </body>
 </html>
 ```
+
+## Posts without a title
+
+A post does not need a level 1 heading. Without one, the HTML file has no
+`<title>`, which is useful when the blog platform adds the title itself.
+
+Write a post in a file called "note.md":
+
+```markdown
+Just a short note.
+```
+
+Running `quill note.md` creates a file called "note.html" with this content:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+  </head>
+  <body>
+<p>Just a short note.</p>
+  </body>
+</html>
+```

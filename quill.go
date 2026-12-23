@@ -44,19 +44,23 @@ func Run(args []string, out, errOut io.Writer) int {
 }
 
 // render turns a post into a complete HTML document. goldmark renders the
-// body; the first level 1 heading also names the document.
+// body; the first level 1 heading also names the document. A post without one
+// gets no title element.
 func render(post []byte) (string, error) {
 	doc := parser.New().Parse(post)
 	var body strings.Builder
 	if err := html.New().Render(&body, post, doc); err != nil {
 		return "", err
 	}
+	var titleLine string
+	if text := title(post, doc); text != "" {
+		titleLine = "    <title>" + stdhtml.EscapeString(text) + "</title>\n"
+	}
 	return `<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
-    <title>` + stdhtml.EscapeString(title(post, doc)) + `</title>
-  </head>
+` + titleLine + `  </head>
   <body>
 ` + body.String() + `  </body>
 </html>
