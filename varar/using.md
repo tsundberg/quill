@@ -113,6 +113,38 @@ Running `quill special.md` creates a file called "special.html" with this conten
 </html>
 ```
 
+## Titles over two lines
+
+A heading underlined with `=` can span several lines. The title in the HTML
+file is a single line, with a space where the lines met.
+
+Write a post in a file called "long.md":
+
+```markdown
+A long heading that
+continues on the next line
+==========================
+
+It has a heading over two lines.
+```
+
+Running `quill long.md` creates a file called "long.html" with this content:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>A long heading that continues on the next line</title>
+  </head>
+  <body>
+<h1>A long heading that
+continues on the next line</h1>
+<p>It has a heading over two lines.</p>
+  </body>
+</html>
+```
+
 ## Posts without a title
 
 A post does not need a level 1 heading. Without one, the HTML file has no
