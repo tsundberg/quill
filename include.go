@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -16,13 +17,15 @@ import (
 var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$")
 
 // includePattern matches a whole include: an empty code block that names a file
-// on GitHub as @github:owner/repo@commit:path.
-var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):(\\S+)\n```$")
+// on GitHub as @github:owner/repo@commit:path, optionally followed by the first
+// and last line to include as #first-last.
+var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#([0-9]+)-([0-9]+))?\n```$")
 
 var (
 	errMalformed   = errors.New("malformed include")
 	errShortCommit = errors.New("the commit needs all 40 characters")
 	errNotFound    = errors.New("not found on GitHub")
+	errLineRange   = errors.New("line range outside file")
 )
 
 // gitHub is the client that fetches files. The timeout keeps a slow network
@@ -75,8 +78,27 @@ func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s)*\n\n%s", path, repo, commit, path, codeBlock(content))
+	anchor := ""
+	if first, last := string(include[4]), string(include[5]); first != "" {
+		if content, err = selectLines(content, first, last); err != nil {
+			return nil, 0, err
+		}
+		anchor = "#L" + first + "-L" + last
+	}
+	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s%s)*\n\n%s", path, repo, commit, path, anchor, codeBlock(content))
 	return markdown, len(include[0]), nil
+}
+
+// selectLines returns the lines of content from first to last, both included.
+// The first line of a file is line 1.
+func selectLines(content []byte, first, last string) ([]byte, error) {
+	lines := bytes.SplitAfter(bytes.TrimSuffix(content, []byte("\n")), []byte("\n"))
+	from, fromErr := strconv.Atoi(first)
+	to, toErr := strconv.Atoi(last)
+	if fromErr != nil || toErr != nil || from < 1 || to < from || to > len(lines) {
+		return nil, errLineRange
+	}
+	return bytes.Join(lines[from-1:to], nil), nil
 }
 
 // codeBlock returns content as a Markdown code block. The fences have more

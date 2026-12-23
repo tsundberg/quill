@@ -47,6 +47,32 @@ This is what I must not forget:
 </code></pre>
 ```
 
+## Including some of the lines
+
+Add `#` and the first and last line to include only a part of a file. The link
+goes to the same lines on GitHub.
+
+Say you have a post called "lines.md":
+
+````markdown
+This is my first scenario:
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/greeting.feature#3-6
+```
+````
+
+`quill lines.md` turns it into "lines.html":
+
+```html
+<p>This is my first scenario:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/greeting.feature#L3-L6">testdata/includes/greeting.feature</a></em></p>
+<pre><code>  Scenario: Greeting one person
+    Given a person called &quot;Ada&quot;
+    When I greet them
+    Then I say &quot;Hello Ada&quot;
+</code></pre>
+```
+
 ## Including Markdown
 
 A Markdown file is shown as it is written, also when it contains code blocks of
