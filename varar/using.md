@@ -26,6 +26,9 @@ file and shows it as code, with the file name above it as a link to GitHub. The
 full commit SHA pins the version, so the post stays the same when the file
 changes.
 
+Include the same file at different commits to show how it grows. That way, a
+student can see and follow each small step.
+
 Say you have a post called "include.md":
 
 ````markdown
