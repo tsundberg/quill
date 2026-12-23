@@ -78,8 +78,8 @@ func title(post []byte, doc ast.Node) string {
 	return ""
 }
 
-// plainText joins the text and code in node on one line, leaving out the
-// markup.
+// plainText joins the text, code and link addresses in node on one line,
+// leaving out the markup.
 func plainText(post []byte, node ast.Node) string {
 	var text strings.Builder
 	for child := range node.Children() {
@@ -91,6 +91,8 @@ func plainText(post []byte, node ast.Node) string {
 			}
 		case *ast.CodeSpan:
 			text.WriteString(child.Value.Value(post))
+		case *ast.AutoLink:
+			text.WriteString(child.Label.Value(post))
 		default:
 			text.WriteString(plainText(post, child))
 		}

@@ -145,6 +145,34 @@ continues on the next line</h1>
 </html>
 ```
 
+## Links in the title
+
+A link in the heading is plain text in the title.
+
+Write a post in a file called "link.md":
+
+```markdown
+# News from <https://example.com>
+
+It has a link in the heading.
+```
+
+Running `quill link.md` creates a file called "link.html" with this content:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>News from https://example.com</title>
+  </head>
+  <body>
+<h1>News from <a href="https://example.com">https://example.com</a></h1>
+<p>It has a link in the heading.</p>
+  </body>
+</html>
+```
+
 ## Posts without a title
 
 A post does not need a level 1 heading. Without one, the HTML file has no
