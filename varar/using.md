@@ -38,3 +38,27 @@ Running `quill cat.md` creates a file called "cat.html" with this content:
 <h1>My cat</h1>
 <p><img src="images/cat.png" alt="A sleeping cat"></p>
 ```
+
+## The end of the introduction
+
+Put `<!--more-->` on a line of its own where the introduction ends. Quill keeps
+the marker, so a blog platform can show only the introduction in a list of
+posts.
+
+Write a post in a file called "long.md":
+
+```markdown
+This is the introduction.
+
+<!--more-->
+
+This is the rest of the post.
+```
+
+Running `quill long.md` creates a file called "long.html" with this content:
+
+```html
+<p>This is the introduction.</p>
+<!--more-->
+<p>This is the rest of the post.</p>
+```

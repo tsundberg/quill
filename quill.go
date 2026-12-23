@@ -12,7 +12,9 @@ import (
 	"os"
 	"strings"
 
+	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
+	"github.com/yuin/goldmark/v2/renderer"
 	"github.com/yuin/goldmark/v2/renderer/html"
 )
 
@@ -41,11 +43,32 @@ func Run(args []string, out, errOut io.Writer) int {
 	return 0
 }
 
+// moreMarker ends the introduction of a post. Blog platforms look for it.
+const moreMarker = "<!--more-->"
+
 // render turns a post into HTML: only the content, without a page around it.
 func render(post []byte) (string, error) {
+	htmlRenderer := html.New(html.WithNodeRendererDecorator(ast.KindHTMLBlock, keepMoreMarker))
 	var content strings.Builder
-	if err := html.New().Render(&content, post, parser.New().Parse(post)); err != nil {
+	if err := htmlRenderer.Render(&content, post, parser.New().Parse(post)); err != nil {
 		return "", err
 	}
 	return content.String(), nil
+}
+
+// keepMoreMarker writes an HTML block that is exactly the more marker, and
+// leaves all other raw HTML to next, which drops it.
+func keepMoreMarker(next html.NodeRenderer) html.NodeRenderer {
+	return html.NodeRendererFunc(func(w io.Writer, source []byte, node ast.Node, entering bool, rc renderer.Context) (ast.WalkStatus, error) {
+		block := node.(*ast.HTMLBlock)
+		if strings.TrimSpace(block.Value.Str(source)) != moreMarker {
+			return next.Render(w, source, node, entering, rc)
+		}
+		if entering {
+			if _, err := io.WriteString(w, moreMarker+"\n"); err != nil {
+				return ast.WalkStop, err
+			}
+		}
+		return ast.WalkContinue, nil
+	})
 }
