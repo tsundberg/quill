@@ -1,6 +1,7 @@
 package quill
 
 import (
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -58,6 +59,22 @@ func registerCli(s *varar.Steps[Ctx]) {
 		func(ctx Ctx, first, second, _ string, _ int) (string, string, string, int, error) {
 			message, code := runQuill(first, second)
 			return first, second, message, code, nil
+		})
+
+	s.Sensor("Running `quill {word}` prints {string} on stderr, exits `{int}` and creates no HTML file.",
+		func(ctx Ctx, post, _ string, _ int) (string, string, int, error) {
+			dir, err := os.MkdirTemp("", "quill-oath-")
+			if err != nil {
+				return "", "", 0, err
+			}
+			defer os.RemoveAll(dir)
+			message, code := runQuill(filepath.Join(dir, post))
+			if pages, _ := filepath.Glob(filepath.Join(dir, "*.html")); len(pages) > 0 {
+				return "", "", 0, fmt.Errorf("quill created %v", pages)
+			}
+			// The user types the bare file name, so leave out the temporary directory.
+			message = strings.ReplaceAll(message, dir+string(filepath.Separator), "")
+			return post, message, code, nil
 		})
 }
 

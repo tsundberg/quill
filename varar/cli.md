@@ -21,3 +21,7 @@ Running `quill` without a post prints "usage: quill <post.md>" on stderr and exi
 Quill renders one post at a time.
 
 Running `quill hello.md cat.md` prints "usage: quill <post.md>" on stderr and exits `1`.
+
+## A post that does not exist
+
+Running `quill missing.md` prints "quill: open missing.md: no such file or directory" on stderr, exits `1` and creates no HTML file.
