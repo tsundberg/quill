@@ -49,6 +49,22 @@ func registerCaching(s *varar.Steps[Ctx])          {}
 // registerCli binds varar/cli.md: it runs quill through Run and compares what
 // the user sees, the message on stderr and the exit code, with the oath.
 func registerCli(s *varar.Steps[Ctx]) {
+	s.Sensor("Running `quill <post.md>` writes the rendered HTML to a file next to the post and exits `{int}`.",
+		func(ctx Ctx, _ int) (int, error) {
+			dir, err := os.MkdirTemp("", "quill-oath-")
+			if err != nil {
+				return 0, err
+			}
+			defer os.RemoveAll(dir)
+			post := filepath.Join(dir, "post.md")
+			if err := os.WriteFile(post, []byte("A post.\n"), 0o644); err != nil {
+				return 0, err
+			}
+			_, code := runQuill(post)
+			_, err = os.Stat(filepath.Join(dir, "post.html"))
+			return code, err
+		})
+
 	s.Sensor("Running `quill` without a post prints {string} on stderr and exits `{int}`.",
 		func(ctx Ctx, _ string, _ int) (string, int, error) {
 			message, code := runQuill()
