@@ -18,8 +18,5 @@ go.work.sum
 *.swp
 *~
 
-# quill runtime cache
-.quill/
-
 # Varar run results
 .varar/

@@ -46,10 +46,6 @@ func registerUsing(s *varar.Steps[Ctx]) {
 		})
 }
 
-// registerCaching is empty until the cache is built. No example in caching.md
-// is bound.
-func registerCaching(s *varar.Steps[Ctx]) {}
-
 // registerCli binds varar/cli.md: it runs quill through Run and compares what
 // the user sees, the message on stderr and the exit code, with the oath.
 func registerCli(s *varar.Steps[Ctx]) {
