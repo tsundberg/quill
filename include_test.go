@@ -21,3 +21,14 @@ func TestLineRangeStartingAtLineZeroIsInvalid(t *testing.T) {
 		t.Errorf("got %v, want %v", err, errLineRange)
 	}
 }
+
+func TestSpacesAtTheEndOfAnIncludeAreIgnored(t *testing.T) {
+	include := "```@github:owner/repo@short:path  \n```  "
+
+	_, _, err := resolveInclude([]byte(include))
+
+	// Quill has read the whole include when it complains about the commit.
+	if !errors.Is(err, errShortCommit) {
+		t.Errorf("got %v, want %v", err, errShortCommit)
+	}
+}

@@ -19,8 +19,9 @@ var fencePattern = regexp.MustCompile("(?m)^[ \t]*(`{3,}|~{3,})[ \t]*([^`\n]*)$"
 // includePattern matches a whole include: an empty code block that names a file
 // on GitHub as @github:owner/repo@commit:path, optionally followed by the first
 // and last line to include as #first-last, or #Lfirst-Llast as GitHub writes it.
-// Without the last line, only the first is included.
-var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#L?([0-9]+)(?:-L?([0-9]+))?)?\n```$")
+// Without the last line, only the first is included. Spaces at the end of a line
+// are ignored, since nobody can see them.
+var includePattern = regexp.MustCompile("(?m)\\A```@github:([^/\\s]+/[^@\\s]+)@([^:\\s]+):([^#\\s]+)(?:#L?([0-9]+)(?:-L?([0-9]+))?)?[ \t]*\n```[ \t]*$")
 
 var (
 	errMalformed   = errors.New("malformed include")
