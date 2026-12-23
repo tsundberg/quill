@@ -86,7 +86,7 @@ func plainText(post []byte, node ast.Node) string {
 		switch child := child.(type) {
 		case *ast.Text:
 			text.WriteString(child.Value.Value(post))
-			if child.SoftLineBreak() {
+			if child.SoftLineBreak() || child.HardLineBreak() {
 				text.WriteString(" ")
 			}
 		case *ast.CodeSpan:

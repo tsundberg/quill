@@ -4,7 +4,20 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/yuin/goldmark/v2/parser"
 )
+
+func TestForcedLineBreakInHeadingBecomesSpaceInTitle(t *testing.T) {
+	post := []byte("First line\\\nsecond line\n===\n")
+
+	got := title(post, parser.New().Parse(post))
+
+	want := "First line second line"
+	if got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
 
 func TestHTMLFileThatCannotBeWrittenIsAnError(t *testing.T) {
 	dir := t.TempDir()
