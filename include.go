@@ -83,7 +83,8 @@ func resolveIncludeIn(parent ast.Node, text []byte) (markdown []byte, length int
 }
 
 // resolveInclude returns the Markdown that replaces the include at the start of
-// text, and the length of that include.
+// text, and the length of that include. The Markdown starts with an empty line,
+// so the file name never joins a paragraph right above the include.
 func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 	include := includePattern.FindSubmatch(text)
 	if include == nil {
@@ -106,7 +107,7 @@ func resolveInclude(text []byte) (markdown []byte, length int, err error) {
 			return nil, 0, err
 		}
 	}
-	markdown = fmt.Appendf(nil, "*[%s](https://github.com/%s/blob/%s/%s%s)*\n\n%s", path, repo, commit, path, anchor, codeBlock(content))
+	markdown = fmt.Appendf(nil, "\n*[%s](https://github.com/%s/blob/%s/%s%s)*\n\n%s", path, repo, commit, path, anchor, codeBlock(content))
 	return markdown, len(include[0]), nil
 }
 

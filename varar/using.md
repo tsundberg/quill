@@ -47,6 +47,29 @@ This is what I must not forget:
 </code></pre>
 ```
 
+## Including a file right after the text
+
+You don't need empty lines around an include.
+
+Say you have a post called "tight.md":
+
+````markdown
+This is what I must not forget:
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+```
+Now I remember.
+````
+
+`quill tight.md` turns it into "tight.html":
+
+```html
+<p>This is what I must not forget:</p>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/notes">testdata/includes/notes</a></em></p>
+<pre><code>Remember to say hello.
+</code></pre>
+<p>Now I remember.</p>
+```
+
 ## Including some of the lines
 
 Add `#` and the first and last line to include only a part of a file. The link
