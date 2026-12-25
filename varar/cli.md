@@ -25,3 +25,12 @@ Running `quill hello.md cat.md` prints "usage: quill [--watch] <post.md>" on std
 ## A post that does not exist
 
 Running `quill missing.md` prints "quill: open missing.md: no such file or directory" on stderr, exits `1` and creates no HTML file.
+
+## Fetched files
+
+Quill fetches an included file from GitHub once, and then uses its own copy.
+
+The copies are kept in `~/Library/Caches/quill` on a Mac, `~/.cache/quill` on Linux and `%LocalAppData%\quill` on Windows.
+
+You can delete that folder at any time. Quill has not been tried on Windows, so
+that location is a best guess.

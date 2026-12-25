@@ -47,6 +47,9 @@ This is what I must not forget:
 </code></pre>
 ```
 
+Quill only needs the network the first time it includes a file, so you can go on
+writing offline.
+
 ## Including a file right after the text
 
 You don't need empty lines around an include.

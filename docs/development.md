@@ -75,8 +75,8 @@ Read the oaths; they are the spec. Implementation follows them test-first.
   It also fails when no oath examples run. CI runs it on every push.
 - `varar.lock` is Varar's drift baseline — commit it. `VARAR_UPDATE=1 go test`
   accepts drift.
-- The include oaths fetch their pinned examples from GitHub on every run, so the
-  tests need network access.
+- Each test run starts with an empty cache, so the include oaths fetch their
+  pinned examples from GitHub and the tests need network access.
 
 ## Upgrading Varar
 

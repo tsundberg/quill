@@ -54,8 +54,9 @@ Decisions recorded in
 * [ADR 0001: Go CLI](docs/adr/0001-go-cli.md),
 * [ADR 0002: Varar for documentation](docs/adr/0002-varar-documentation.md),
 * [ADR 0003: goldmark for Markdown](docs/adr/0003-goldmark-for-markdown.md),
-* [ADR 0004: Include examples in this repository](docs/adr/0004-include-examples-in-this-repository.md) and
-* [ADR 0005: Only the content](docs/adr/0005-only-the-content.md).
+* [ADR 0004: Include examples in this repository](docs/adr/0004-include-examples-in-this-repository.md),
+* [ADR 0005: Only the content](docs/adr/0005-only-the-content.md) and
+* [ADR 0006: An empty cache for each test run](docs/adr/0006-an-empty-cache-for-each-test-run.md).
 
 ## Development
 

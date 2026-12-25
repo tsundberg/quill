@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -118,7 +119,8 @@ func waitFor(want string, read func() string) string {
 }
 
 // registerCli binds varar/cli.md: it runs quill through Run and compares what
-// the user sees, the message on stderr and the exit code, with the oath.
+// the user sees, the message on stderr and the exit code, with the oath. It also
+// checks where quill keeps the files it has fetched.
 func registerCli(s *varar.Steps[Ctx]) {
 	s.Sensor("Running `quill <post.md>` writes the rendered HTML to a file next to the post and exits `{int}`.",
 		func(ctx Ctx, _ int) (int, error) {
@@ -155,6 +157,25 @@ func registerCli(s *varar.Steps[Ctx]) {
 			}
 			message, code := runQuill(filepath.Join(dir, post))
 			return post, withoutDir(message, dir), code, noPages(dir)
+		})
+
+	// The location can only be checked for the system that runs the tests. The
+	// others are returned as the oath has them.
+	s.Sensor("The copies are kept in `{word}` on a Mac, `{word}` on Linux and `{word}` on Windows.",
+		func(ctx Ctx, mac, linux, windows string) (string, string, string, error) {
+			home, err := os.UserHomeDir()
+			if err != nil {
+				return "", "", "", err
+			}
+			file, err := cachedFile("any address")
+			got := strings.Replace(filepath.Dir(file), home, "~", 1)
+			switch runtime.GOOS {
+			case "darwin":
+				mac = got
+			case "linux":
+				linux = got
+			}
+			return mac, linux, windows, err
 		})
 }
 

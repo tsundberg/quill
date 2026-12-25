@@ -143,12 +143,22 @@ func codeBlock(content []byte) string {
 }
 
 // fetchFile returns the content of the file at path in a repository on GitHub,
-// as it was at commit.
+// as it was at commit. That never changes, so a file is only fetched if it is not
+// in the cache.
 func fetchFile(repo, commit, path []byte) ([]byte, error) {
 	if len(commit) != 40 {
 		return nil, errShortCommit
 	}
-	return fetch(fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s", repo, commit, path))
+	url := fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s", repo, commit, path)
+	if content, err := readCache(url); err == nil {
+		return content, nil
+	}
+	content, err := fetch(url)
+	if err != nil {
+		return nil, err
+	}
+	_ = writeCache(url, content) // without a cache, quill fetches the file again
+	return content, nil
 }
 
 // fetch returns the content at url. Any answer but 200 OK is an error, so an
