@@ -2,7 +2,6 @@ package quill
 
 import (
 	"context"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -40,7 +39,11 @@ func TestWatchedPostThatIsGoneForAMomentIsRenderedWhenItIsBack(t *testing.T) {
 	}
 	ctx, stop := context.WithCancel(context.Background())
 	quill := &watch{ctx: ctx, stop: stop}
-	defer quill.Close()
+	t.Cleanup(func() {
+		if err := quill.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	startWatching(Ctx{Dir: dir, Watch: quill}, "post.md")
 	waitForPage(page, "<h1>Before</h1>\n")
 
@@ -66,7 +69,7 @@ func TestWatchingAPostThatDoesNotExistIsAnError(t *testing.T) {
 	defer stop()
 	var errOut strings.Builder
 
-	gotCode := Run(ctx, []string{"--watch", post}, io.Discard, &errOut)
+	gotCode := Run(ctx, []string{"--watch", post}, &errOut)
 
 	gotMessage := errOut.String()
 	wantMessage, wantCode := "quill: open "+post+": no such file or directory\n", 1

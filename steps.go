@@ -19,7 +19,8 @@ type Ctx struct {
 	Watch *watch
 }
 
-// watch is a quill --watch running in the background of an example.
+// watch is a quill --watch running in the background of an example, and the
+// temporary directory of the example. Not all examples use both.
 type watch struct {
 	ctx     context.Context
 	stop    context.CancelFunc
@@ -28,7 +29,14 @@ type watch struct {
 	errOut  output
 }
 
-// Close stops quill, waits for it to end and removes the directory it watched.
+// makeDir creates the temporary directory, which Close removes.
+func (w *watch) makeDir() (string, error) {
+	dir, err := os.MkdirTemp("", "quill-oath-")
+	w.dir = dir
+	return dir, err
+}
+
+// Close stops quill, waits for it to end and removes the temporary directory.
 func (w *watch) Close() error {
 	w.stop()
 	w.running.Wait()
@@ -62,9 +70,9 @@ func BuildRegistry() core.Registry {
 	return s.Registry()
 }
 
-// Context is the fresh initial state per step file. The watch is stopped when
-// the example ends, also when it fails.
-func Context(file string, run *varar.RunContext) (any, error) {
+// Context is the fresh initial state per step file. The watch is closed when the
+// example ends, also when it fails.
+func Context(_ string, run *varar.RunContext) (any, error) {
 	ctx, stop := context.WithCancel(context.Background())
 	return Ctx{Watch: varar.Use(run, &watch{ctx: ctx, stop: stop})}, nil
 }

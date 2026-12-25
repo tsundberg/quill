@@ -26,13 +26,13 @@ import (
 // Run is the seam the oath steps drive: it renders the post named by args to
 // an HTML file next to the post and returns the process exit code. Cancelling
 // ctx stops a run that watches the post.
-func Run(ctx context.Context, args []string, out, errOut io.Writer) int {
+func Run(ctx context.Context, args []string, errOut io.Writer) int {
 	watching := len(args) > 0 && args[0] == "--watch"
 	if watching {
 		args = args[1:]
 	}
 	if len(args) != 1 {
-		fmt.Fprintln(errOut, "usage: quill [--watch] <post.md>")
+		printLine(errOut, "usage: quill [--watch] <post.md>")
 		return 1
 	}
 	post, err := os.ReadFile(args[0])
@@ -44,10 +44,16 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer) int {
 		}
 	}
 	if err != nil {
-		fmt.Fprintln(errOut, "quill:", err)
+		printLine(errOut, "quill:", err)
 		return 1
 	}
 	return 0
+}
+
+// printLine tells the user something on errOut. If that fails, there is nowhere
+// left to report it, so the error is ignored.
+func printLine(errOut io.Writer, words ...any) {
+	_, _ = fmt.Fprintln(errOut, words...)
 }
 
 // createPage renders the post called name to an HTML file next to it.
@@ -70,7 +76,7 @@ const watchInterval = 200 * time.Millisecond
 func watchPost(ctx context.Context, name string, post []byte, errOut io.Writer) error {
 	for {
 		if err := createPage(name, post); err != nil {
-			fmt.Fprintln(errOut, "quill:", err)
+			printLine(errOut, "quill:", err)
 		}
 		saved := post
 		for bytes.Equal(saved, post) {

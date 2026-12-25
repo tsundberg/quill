@@ -18,7 +18,7 @@ import (
 func registerUsing(s *varar.Steps[Ctx]) {
 	s.Stimulus("Say you have a post called {string}:",
 		func(ctx Ctx, name, post string) (Ctx, error) {
-			dir, err := os.MkdirTemp("", "quill-oath-")
+			dir, err := ctx.Watch.makeDir()
 			if err != nil {
 				return ctx, err
 			}
@@ -28,14 +28,12 @@ func registerUsing(s *varar.Steps[Ctx]) {
 
 	s.Sensor("`quill {word}` turns it into {string}:",
 		func(ctx Ctx, post, page, _ string) (string, string, string, error) {
-			defer os.RemoveAll(ctx.Dir)
-			Run(context.Background(), []string{filepath.Join(ctx.Dir, post)}, io.Discard, io.Discard)
+			Run(context.Background(), []string{filepath.Join(ctx.Dir, post)}, io.Discard)
 			return post, page, readPage(filepath.Join(ctx.Dir, page)), nil
 		})
 
 	s.Sensor("Running `quill {word}` creates no HTML file, exits `{int}` and prints this on stderr:",
 		func(ctx Ctx, post string, _ int, _ string) (string, int, string, error) {
-			defer os.RemoveAll(ctx.Dir)
 			message, code := runQuill(filepath.Join(ctx.Dir, post))
 			return post, code, withoutDir(message, ctx.Dir) + "\n", noPages(ctx.Dir)
 		})
@@ -79,9 +77,8 @@ func registerUsing(s *varar.Steps[Ctx]) {
 // startWatching runs quill --watch on post in the background, until the example
 // ends.
 func startWatching(ctx Ctx, post string) {
-	ctx.Watch.dir = ctx.Dir
 	ctx.Watch.running.Go(func() {
-		Run(ctx.Watch.ctx, []string{"--watch", filepath.Join(ctx.Dir, post)}, io.Discard, &ctx.Watch.errOut)
+		Run(ctx.Watch.ctx, []string{"--watch", filepath.Join(ctx.Dir, post)}, &ctx.Watch.errOut)
 	})
 }
 
@@ -125,11 +122,10 @@ func waitFor(want string, read func() string) string {
 func registerCli(s *varar.Steps[Ctx]) {
 	s.Sensor("Running `quill <post.md>` writes the rendered HTML to a file next to the post and exits `{int}`.",
 		func(ctx Ctx, _ int) (int, error) {
-			dir, err := os.MkdirTemp("", "quill-oath-")
+			dir, err := ctx.Watch.makeDir()
 			if err != nil {
 				return 0, err
 			}
-			defer os.RemoveAll(dir)
 			post := filepath.Join(dir, "post.md")
 			if err := os.WriteFile(post, []byte("A post.\n"), 0o644); err != nil {
 				return 0, err
@@ -153,11 +149,10 @@ func registerCli(s *varar.Steps[Ctx]) {
 
 	s.Sensor("Running `quill {word}` prints {string} on stderr, exits `{int}` and creates no HTML file.",
 		func(ctx Ctx, post, _ string, _ int) (string, string, int, error) {
-			dir, err := os.MkdirTemp("", "quill-oath-")
+			dir, err := ctx.Watch.makeDir()
 			if err != nil {
 				return "", "", 0, err
 			}
-			defer os.RemoveAll(dir)
 			message, code := runQuill(filepath.Join(dir, post))
 			return post, withoutDir(message, dir), code, noPages(dir)
 		})
@@ -181,6 +176,6 @@ func noPages(dir string) error {
 // the message on stderr, without surrounding whitespace, and the exit code.
 func runQuill(args ...string) (message string, code int) {
 	var errOut strings.Builder
-	code = Run(context.Background(), args, io.Discard, &errOut)
+	code = Run(context.Background(), args, &errOut)
 	return strings.TrimSpace(errOut.String()), code
 }
