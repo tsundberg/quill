@@ -17,9 +17,6 @@ it becomes a section in [Using](../varar/using.md) and leaves this list.
 - **A cache.** Keep fetched files on disk, so posts render faster and without a
   network. A file at a pinned commit never changes, so it never needs to be
   fetched again.
-- **Render again when a post changes.** `quill --watch post.md` creates the HTML
-  again each time the post is saved. It only writes the file, there is no web
-  server. A broken include is reported without ending the watch.
 - **Install without Go.** Download a finished program from GitHub instead of
   building quill. Macs with Apple silicon are enough. This needs releases with
   version numbers, and `quill --version`.

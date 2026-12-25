@@ -14,8 +14,8 @@ varar/broken-includes.md	Running `quill quote.md` creates no HTML file, exits `1
 varar/broken-includes.md	Say you have a post called "list.md":
 varar/broken-includes.md	Running `quill list.md` creates no HTML file, exits `1` and prints this on stderr:
 varar/cli.md	Running `quill <post.md>` writes the rendered HTML to a file next to the post and exits `0`
-varar/cli.md	Running `quill` without a post prints "usage: quill <post.md>" on stderr and exits `1`
-varar/cli.md	Running `quill hello.md cat.md` prints "usage: quill <post.md>" on stderr and exits `1`
+varar/cli.md	Running `quill` without a post prints "usage: quill [--watch] <post.md>" on stderr and exits `1`
+varar/cli.md	Running `quill hello.md cat.md` prints "usage: quill [--watch] <post.md>" on stderr and exits `1`
 varar/cli.md	Running `quill missing.md` prints "quill: open missing.md: no such file or directory" on stderr, exits `1` and creates no HTML file
 varar/using.md	Say you have a post called "hello.md":
 varar/using.md	`quill hello.md` turns it into "hello.html":
@@ -31,6 +31,21 @@ varar/using.md	Say you have a post called "line.md":
 varar/using.md	`quill line.md` turns it into "line.html":
 varar/using.md	Say you have a post called "markdown.md":
 varar/using.md	`quill markdown.md` turns it into "markdown.html":
+varar/using.md	Say you have a post called "draft.md":
+varar/using.md	`quill --watch draft.md` starts by creating "draft.html":
+varar/using.md	Then you save "draft.md" with a new line:
+varar/using.md	Without running quill again, "draft.html" becomes:
+varar/using.md	Say you have a post called "notes.md":
+varar/using.md	`quill --watch notes.md` starts by creating "notes.html":
+varar/using.md	Then you save "notes.md" with a broken include:
+varar/using.md	Quill keeps running and prints this on stderr:
+varar/using.md	The last HTML that worked is still in "notes.html":
+varar/using.md	Then you save "notes.md" with the include fixed:
+varar/using.md	Without running quill again, "notes.html" becomes:
+varar/using.md	Say you have a post called "start.md":
+varar/using.md	`quill --watch start.md` creates no HTML file and prints this on stderr:
+varar/using.md	Then you save "start.md" with the include fixed:
+varar/using.md	Without running quill again, "start.html" becomes:
 varar/using.md	Say you have a post called "example.md":
 varar/using.md	`quill example.md` turns it into "example.html":
 varar/using.md	Say you have a post called "cat.md":

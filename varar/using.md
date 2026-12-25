@@ -179,8 +179,134 @@ Wave.
 
 ## When an include is broken
 
-Quill stops and says which line in the post to fix. [Broken
+Quill creates no HTML and says which line in the post to fix. [Broken
 includes](broken-includes.md) shows what can go wrong.
+
+## Rendering while you write
+
+Add `--watch` to keep quill running while you write. It creates the HTML at
+once, and again each time you save the post. Press Ctrl+C to stop.
+
+Say you have a post called "draft.md":
+
+```markdown
+# My draft
+```
+
+`quill --watch draft.md` starts by creating "draft.html":
+
+```html
+<h1>My draft</h1>
+```
+
+Then you save "draft.md" with a new line:
+
+```markdown
+# My draft
+
+Now it says more.
+```
+
+Without running quill again, "draft.html" becomes:
+
+```html
+<h1>My draft</h1>
+<p>Now it says more.</p>
+```
+
+## Breaking an include while you write
+
+A broken include doesn't stop a quill that is watching. It prints the error and
+keeps the last HTML that worked. Fix the post and save it again to go on.
+
+Say you have a post called "notes.md":
+
+```markdown
+# My notes
+```
+
+`quill --watch notes.md` starts by creating "notes.html":
+
+```html
+<h1>My notes</h1>
+```
+
+Then you save "notes.md" with a broken include:
+
+````markdown
+# My notes
+
+```@github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+````
+
+Quill keeps running and prints this on stderr:
+
+```text
+quill: notes.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+
+The last HTML that worked is still in "notes.html":
+
+```html
+<h1>My notes</h1>
+```
+
+Then you save "notes.md" with the include fixed:
+
+````markdown
+# My notes
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+```
+````
+
+Without running quill again, "notes.html" becomes:
+
+```html
+<h1>My notes</h1>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/notes">testdata/includes/notes</a></em></p>
+<pre><code>Remember to say hello.
+</code></pre>
+```
+
+## Starting with a broken include
+
+You can start watching a post that has a broken include. Quill creates the HTML
+when you have fixed it.
+
+Say you have a post called "start.md":
+
+````markdown
+# My start
+
+```@github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+````
+
+`quill --watch start.md` creates no HTML file and prints this on stderr:
+
+```text
+quill: start.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c2b87ef:testdata/includes/notes
+```
+
+Then you save "start.md" with the include fixed:
+
+````markdown
+# My start
+
+```@github:tsundberg/quill@c2b87ef94c958da3b4c8edb0faf68003f2ce7725:testdata/includes/notes
+```
+````
+
+Without running quill again, "start.html" becomes:
+
+```html
+<h1>My start</h1>
+<p><em><a href="https://github.com/tsundberg/quill/blob/c2b87ef94c958da3b4c8edb0faf68003f2ce7725/testdata/includes/notes">testdata/includes/notes</a></em></p>
+<pre><code>Remember to say hello.
+</code></pre>
+```
 
 ## Showing an include
 

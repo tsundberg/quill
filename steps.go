@@ -1,6 +1,11 @@
 package quill
 
 import (
+	"context"
+	"os"
+	"strings"
+	"sync"
+
 	"github.com/varar-dev/varar/go/core"
 	"github.com/varar-dev/varar/go/varar"
 )
@@ -10,10 +15,46 @@ import (
 type Ctx struct {
 	// Dir is the temporary directory that holds the post under test.
 	Dir string
+	// Watch is the quill that keeps running while the example goes on.
+	Watch *watch
 }
 
-// BuildRegistry threads one Steps builder through every oath's register func.
-// The worker adds one register function per oath (see oaths.steps.go).
+// watch is a quill --watch running in the background of an example.
+type watch struct {
+	ctx     context.Context
+	stop    context.CancelFunc
+	running sync.WaitGroup
+	dir     string
+	errOut  output
+}
+
+// Close stops quill, waits for it to end and removes the directory it watched.
+func (w *watch) Close() error {
+	w.stop()
+	w.running.Wait()
+	return os.RemoveAll(w.dir)
+}
+
+// output collects what quill prints in the background, while a step reads it.
+type output struct {
+	mutex sync.Mutex
+	text  strings.Builder
+}
+
+func (o *output) Write(p []byte) (int, error) {
+	o.mutex.Lock()
+	defer o.mutex.Unlock()
+	return o.text.Write(p)
+}
+
+func (o *output) String() string {
+	o.mutex.Lock()
+	defer o.mutex.Unlock()
+	return o.text.String()
+}
+
+// BuildRegistry threads one Steps builder through the register functions in
+// oaths.steps.go. An oath can use the steps of all of them.
 func BuildRegistry() core.Registry {
 	s := varar.NewSteps[Ctx]()
 	registerUsing(s)
@@ -21,7 +62,9 @@ func BuildRegistry() core.Registry {
 	return s.Registry()
 }
 
-// Context is the fresh initial state per step file.
-func Context(file string) any {
-	return Ctx{}
+// Context is the fresh initial state per step file. The watch is stopped when
+// the example ends, also when it fails.
+func Context(file string, run *varar.RunContext) (any, error) {
+	ctx, stop := context.WithCancel(context.Background())
+	return Ctx{Watch: varar.Use(run, &watch{ctx: ctx, stop: stop})}, nil
 }

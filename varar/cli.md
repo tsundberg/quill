@@ -7,17 +7,20 @@ Running `quill <post.md>` writes the rendered HTML to a file next to the post an
 A post that fails to render exits non-zero and creates no HTML file; the
 error names the post file and the failing directive on stderr.
 
+With `--watch`, quill keeps running and renders the post again each time you
+save it. [Using](using.md#rendering-while-you-write) shows how.
+
 ## Missing post
 
 Quill needs to know which post to render.
 
-Running `quill` without a post prints "usage: quill <post.md>" on stderr and exits `1`.
+Running `quill` without a post prints "usage: quill [--watch] <post.md>" on stderr and exits `1`.
 
 ## More than one post
 
 Quill renders one post at a time.
 
-Running `quill hello.md cat.md` prints "usage: quill <post.md>" on stderr and exits `1`.
+Running `quill hello.md cat.md` prints "usage: quill [--watch] <post.md>" on stderr and exits `1`.
 
 ## A post that does not exist
 

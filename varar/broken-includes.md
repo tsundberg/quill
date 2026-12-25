@@ -1,7 +1,9 @@
 # Broken includes
 
-A broken include stops quill, so you don't publish a post without its code. The
-error names the post, the line and the include.
+Quill creates no HTML from a post with a broken include, so you don't publish a
+post without its code. The error names the post, the line and the include. Then
+quill stops, unless you [run it with
+`--watch`](using.md#breaking-an-include-while-you-write).
 
 ## An include that is not found
 
@@ -44,7 +46,7 @@ quill: short.md:3: the commit needs all 40 characters: @github:tsundberg/quill@c
 
 ## An include that is malformed
 
-An include is written as `@github:owner/repo@commit:path`. Quill stops if a part
+An include is written as `@github:owner/repo@commit:path`. It is broken if a part
 is missing.
 
 Say you have a post called "malformed.md":
@@ -64,7 +66,7 @@ quill: malformed.md:3: malformed include: @github:tsundberg/quill@c2b87ef94c958d
 
 ## An include with too many lines
 
-Quill stops if the file is shorter than the lines you ask for.
+An include is broken if the file is shorter than the lines you ask for.
 
 Say you have a post called "outside.md":
 

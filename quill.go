@@ -7,10 +7,15 @@
 package quill
 
 import (
+	"bytes"
+	"context"
+	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
@@ -19,28 +24,72 @@ import (
 )
 
 // Run is the seam the oath steps drive: it renders the post named by args to
-// an HTML file next to the post and returns the process exit code.
-func Run(args []string, out, errOut io.Writer) int {
+// an HTML file next to the post and returns the process exit code. Cancelling
+// ctx stops a run that watches the post.
+func Run(ctx context.Context, args []string, out, errOut io.Writer) int {
+	watching := len(args) > 0 && args[0] == "--watch"
+	if watching {
+		args = args[1:]
+	}
 	if len(args) != 1 {
-		fmt.Fprintln(errOut, "usage: quill <post.md>")
+		fmt.Fprintln(errOut, "usage: quill [--watch] <post.md>")
 		return 1
 	}
 	post, err := os.ReadFile(args[0])
-	if err != nil {
-		fmt.Fprintln(errOut, "quill:", err)
-		return 1
+	if err == nil {
+		if watching {
+			err = watchPost(ctx, args[0], post, errOut)
+		} else {
+			err = createPage(args[0], post)
+		}
 	}
-	document, err := render(args[0], post)
 	if err != nil {
-		fmt.Fprintln(errOut, "quill:", err)
-		return 1
-	}
-	page := strings.TrimSuffix(args[0], ".md") + ".html"
-	if err := os.WriteFile(page, []byte(document), 0o644); err != nil {
 		fmt.Fprintln(errOut, "quill:", err)
 		return 1
 	}
 	return 0
+}
+
+// createPage renders the post called name to an HTML file next to it.
+func createPage(name string, post []byte) error {
+	document, err := render(name, post)
+	if err != nil {
+		return err
+	}
+	page := strings.TrimSuffix(name, ".md") + ".html"
+	return os.WriteFile(page, []byte(document), 0o644)
+}
+
+// watchInterval is the time between two looks at a watched post.
+const watchInterval = 200 * time.Millisecond
+
+// watchPost creates the HTML file for the post called name, and again each time
+// its content differs from post, the content it had last, until ctx is
+// cancelled. A post that fails to render is reported on errOut, and the last
+// HTML file stays.
+func watchPost(ctx context.Context, name string, post []byte, errOut io.Writer) error {
+	for {
+		if err := createPage(name, post); err != nil {
+			fmt.Fprintln(errOut, "quill:", err)
+		}
+		saved := post
+		for bytes.Equal(saved, post) {
+			select {
+			case <-ctx.Done():
+				return nil
+			case <-time.After(watchInterval):
+			}
+			content, err := os.ReadFile(name)
+			if errors.Is(err, fs.ErrNotExist) {
+				continue // some editors move the old file away while they save
+			}
+			if err != nil {
+				return err
+			}
+			saved = content
+		}
+		post = saved
+	}
 }
 
 // moreMarker ends the introduction of a post. Blog platforms look for it.

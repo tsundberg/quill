@@ -42,6 +42,9 @@ An existing `post.html` is overwritten. Included source files are fetched from
 GitHub at their pinned commits. The full command-line contract is specified in
 [Command line](varar/cli.md).
 
+Add `--watch` to keep quill running and render the post again each time you
+save it.
+
 What quill might do later is listed in [Ideas](docs/ideas.md).
 
 ## Stack
