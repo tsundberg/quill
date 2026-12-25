@@ -61,6 +61,12 @@ is still red.
   with a plausible defect to prove the test still catches it.
 - Refactoring happens at two sizes: a small pass each cycle, and a boy scout
   pass over every touched file before the commit.
+- The boy scout pass includes IDEA's warnings, weak ones too: check every
+  touched file, fix the cause rather than silence the warning, and check again.
+  Leave false warnings alone, but list them with the reason. If IDEA can't be
+  reached, say that the warnings were not checked.
+  Cause: the pass for `--watch` missed 10 warnings that IDEA found after the
+  commit.
 - Before changing production code, verify a passing safety net exists. If
   not, write characterization tests first, with approval.
 - Delete in safe order: migrate callers, build and test, then remove.
