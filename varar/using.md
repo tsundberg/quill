@@ -399,3 +399,11 @@ After the video.
 <!-- raw HTML omitted -->
 <p>After the video.</p>
 ```
+
+## The details
+
+You don't need to read these until the day you need them:
+
+- [Command line](cli.md) — what quill prints and how it exits
+- [Broken includes](broken-includes.md) — what quill says when an include is
+  broken

@@ -3,7 +3,7 @@
 //
 // The behavior is specified by the Varar oaths in varar/ — they are the only
 // documentation for the tool. The examples that run are listed in varar.lock;
-// the rest follows test-first (see README).
+// the rest follows test-first (see docs/development.md).
 package quill
 
 import (

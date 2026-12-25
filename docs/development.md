@@ -63,6 +63,8 @@ files; `go build` produces one static binary with no runtime to install.
 
 ## Workflow
 
+Read the oaths; they are the spec. Implementation follows them test-first.
+
 - Test-first: oaths first (red), implementation (green), then review.
   Supervisor / worker / lawyer agent roles; agent rules will be included from
   tsundberg/tage at a pinned commit once quill can include files itself.

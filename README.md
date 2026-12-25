@@ -7,10 +7,8 @@ Turns Markdown posts into HTML, embedding source files from GitHub at a specific
 ## Documentation
 
 - [Using](varar/using.md) — How to work with Quill
-- [Broken includes](varar/broken-includes.md) — what quill says when an include is broken
 - [Command line](varar/cli.md) — the command-line contract
-
-Read the oaths; they are the spec. Implementation follows them test-first.
+- [Broken includes](varar/broken-includes.md) — what quill says when an include is broken
 
 ## Installing
 
@@ -34,16 +32,16 @@ Run the same `go install` command again to get the latest version.
 ## Running the tool
 
 ```sh
-quill post.md
+quill --watch post.md
 ```
 
-renders the Markdown post `post.md` as HTML in `post.html`, next to the post.
+renders the Markdown post `post.md` as HTML in `post.html`, next to the post,
+and again each time you save the post. Press Ctrl+C to stop. Leave out `--watch`
+to render the post only once.
+
 An existing `post.html` is overwritten. Included source files are fetched from
 GitHub at their pinned commits. The full command-line contract is specified in
 [Command line](varar/cli.md).
-
-Add `--watch` to keep quill running and render the post again each time you
-save it.
 
 What quill might do later is listed in [Ideas](docs/ideas.md).
 
